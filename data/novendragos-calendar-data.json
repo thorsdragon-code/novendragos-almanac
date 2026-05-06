@@ -1,0 +1,166 @@
+{
+  "world": {
+    "name": "Novendragos"
+  },
+  "calendar": {
+    "name": "Novendragos Calendar",
+    "yearLengthDays": 368,
+    "yearZeroExists": true,
+    "overflow": true,
+    "firstDayIndex": 1,
+    "weekdays": [
+      "Vaersday",
+      "Indasday",
+      "Tashvasday",
+      "Talasday",
+      "Besarsday",
+      "Janrasday",
+      "Kirsday",
+      "Mandursday",
+      "Amasday"
+    ],
+    "months": [
+      { "index": 0, "name": "Icetide", "days": 33 },
+      { "index": 1, "name": "Firstlight", "days": 33 },
+      { "index": 2, "name": "Seeding", "days": 33 },
+      { "index": 3, "name": "Stormburst", "days": 33 },
+      { "index": 4, "name": "Flamebreak", "days": 33 },
+      { "index": 5, "name": "Zenith", "days": 33 },
+      { "index": 6, "name": "Sunwane", "days": 33 },
+      { "index": 7, "name": "Windfall", "days": 33 },
+      { "index": 8, "name": "Reaping", "days": 33 },
+      { "index": 9, "name": "Lastlight", "days": 33 },
+      { "index": 10, "name": "Chillfall", "days": 33 },
+      { "index": 11, "name": "Midwinter", "days": 5 }
+    ]
+  },
+  "moons": [
+    {
+      "name": "Vaeros",
+      "cycleDays": 76,
+      "phaseShift": -1,
+      "granularity": 40,
+      "color": "#ffffff",
+      "shadowColor": "#292b4a"
+    },
+    {
+      "name": "Kirmia",
+      "cycleDays": 33,
+      "phaseShift": 0,
+      "granularity": 24,
+      "color": "#ffffff",
+      "shadowColor": "#292b4a"
+    },
+    {
+      "name": "Talas",
+      "cycleDays": 9,
+      "phaseShift": 1,
+      "granularity": 8,
+      "color": "#ffffff",
+      "shadowColor": "#292b4a"
+    }
+  ],
+  "clock": {
+    "enabled": true,
+    "hours": 24,
+    "minutes": 60,
+    "offset": 12
+  },
+  "eras": [
+    {
+      "index": 0,
+      "name": "The Aeon of Dreams",
+      "startingEra": true,
+      "startDate": {
+        "year": 7550,
+        "monthIndex": 0,
+        "day": 1,
+        "epoch": 2770850
+      }
+    },
+    {
+      "index": 1,
+      "name": "The Aeon of Mortals",
+      "startingEra": false,
+      "startDate": {
+        "year": 7550,
+        "monthIndex": 0,
+        "day": 1,
+        "epoch": 2778400
+      }
+    }
+  ],
+  "currentDate": {
+    "year": 7551,
+    "monthIndex": 1,
+    "day": 21,
+    "epoch": 2778454,
+    "hour": 0,
+    "minute": 0,
+    "currentEraIndex": 1
+  },
+  "events": [
+    {
+      "name": "New Year's Day",
+      "type": "fixed",
+      "monthIndex": 0,
+      "day": 1,
+      "visibility": "public"
+    },
+    {
+      "name": "Dedication Day",
+      "type": "fixed",
+      "monthIndex": 0,
+      "day": 32,
+      "visibility": "public"
+    },
+    {
+      "name": "All's Holy Jubilee",
+      "type": "fixed",
+      "monthIndex": 8,
+      "day": 17,
+      "visibility": "public"
+    },
+    {
+      "name": "Firstfruit",
+      "type": "fixed",
+      "monthIndex": 5,
+      "day": 33,
+      "visibility": "public"
+    },
+    {
+      "name": "Platinus Flicker",
+      "type": "fixed",
+      "year": 7551,
+      "monthIndex": 1,
+      "day": 11,
+      "visibility": "gm"
+    }
+  ],
+  "complexEventsPendingReview": [
+    "Feast of Indarra",
+    "Midsummer",
+    "Abundance Day",
+    "Balance Restoration",
+    "Lifeblood Games",
+    "Moonlight Festival",
+    "The Closing"
+  ],
+  "regions": [
+    {
+      "id": "platinus",
+      "name": "Platinus",
+      "climateProfile": "capital-temperate-civic"
+    },
+    {
+      "id": "meridex",
+      "name": "Meridex",
+      "climateProfile": "lower-civic-infrastructure"
+    },
+    {
+      "id": "shadowmere-depths",
+      "name": "Shadowmere Depths",
+      "climateProfile": "lower-shadowed-urban"
+    }
+  ]
+}
