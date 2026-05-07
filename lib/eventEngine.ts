@@ -1,8 +1,13 @@
-import { almanacData, dayOfYear, getWeekday } from "@/lib/calendarEngine";
+import { almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
-import type { AlmanacEvent, EventRecurrence } from "@/types/almanac";
+import type { AlmanacDate, AlmanacEvent, EventRecurrence } from "@/types/almanac";
 
 const WAXING_VISIBLE_PHASES = new Set(["Waxing Crescent", "First Quarter", "Waxing Gibbous"]);
+
+export type UpcomingEventEntry = {
+  date: AlmanacDate;
+  event: AlmanacEvent;
+};
 
 function isDateInRange(monthIndex: number, day: number, recurrence: Extract<EventRecurrence, { kind: "date-range" }>): boolean {
   const current = dayOfYear(monthIndex, day);
@@ -69,6 +74,56 @@ function isVisible(event: AlmanacEvent, gmEnabled: boolean): boolean {
   return true;
 }
 
+function dateFromEpoch(epoch: number): AlmanacDate {
+  const yearLength = almanacData.calendar.yearLengthDays;
+  const year = Math.floor(epoch / yearLength);
+  let dayInYear = ((epoch % yearLength) + yearLength) % yearLength;
+
+  let monthIndex = 0;
+  while (monthIndex < almanacData.calendar.months.length) {
+    const days = almanacData.calendar.months[monthIndex].days;
+    if (dayInYear < days) break;
+    dayInYear -= days;
+    monthIndex += 1;
+  }
+
+  return { year, monthIndex, day: dayInYear + 1, epoch, hour: 0, minute: 0 };
+}
+
+export function recurrenceLabelForEvent(event: AlmanacEvent): string | null {
+  switch (event.recurrence.kind) {
+    case "date-range":
+      return `${getMonthName(event.recurrence.start.monthIndex)} ${event.recurrence.start.day}–${getMonthName(event.recurrence.end.monthIndex)} ${event.recurrence.end.day}`;
+    case "moon-based":
+      return "Moon-based observance";
+    case "week-based":
+      return `${event.recurrence.ordinal === 3 ? "Third" : `${event.recurrence.ordinal}th`} ${event.recurrence.weekday} of ${getMonthName(event.recurrence.monthIndex)}`;
+    case "date-specific":
+      return `Specific date: ${getMonthName(event.recurrence.monthIndex)} ${event.recurrence.day}, ${event.recurrence.year}`;
+    default:
+      return null;
+  }
+}
+
+export function getEventsForDate(date: AlmanacDate, gmEnabled: boolean): AlmanacEvent[] {
+  return almanacData.events.filter((event) => dateMatches(event, date.monthIndex, date.day, date.year) && isVisible(event, gmEnabled));
+}
+
+export function getUpcomingEvents(startDate: AlmanacDate, numberOfDays: number, gmEnabled: boolean): UpcomingEventEntry[] {
+  const results: UpcomingEventEntry[] = [];
+
+  for (let offset = 0; offset < numberOfDays; offset += 1) {
+    const currentDate = dateFromEpoch(startDate.epoch + offset);
+    const dayEvents = getEventsForDate(currentDate, gmEnabled);
+
+    for (const event of dayEvents) {
+      results.push({ date: currentDate, event });
+    }
+  }
+
+  return results;
+}
+
 export function getFixedEvents(monthIndex: number, day: number, year: number, gmEnabled: boolean): AlmanacEvent[] {
   return almanacData.events.filter((event) => dateMatches(event, monthIndex, day, year) && isVisible(event, gmEnabled));
 }
@@ -79,20 +134,9 @@ export function getUpcomingCanonEvents(limit = 12, date = almanacData.currentDat
 
   for (let offset = 0; offset < yearLength && results.length < limit; offset += 1) {
     const absoluteEpoch = date.epoch + offset;
-    const derivedYear = Math.floor(absoluteEpoch / yearLength);
-    const dayInYear = ((absoluteEpoch % yearLength) + yearLength) % yearLength;
+    const derivedDate = dateFromEpoch(absoluteEpoch);
 
-    let remainder = dayInYear;
-    let monthIndex = 0;
-    while (monthIndex < almanacData.calendar.months.length) {
-      const days = almanacData.calendar.months[monthIndex].days;
-      if (remainder < days) break;
-      remainder -= days;
-      monthIndex += 1;
-    }
-    const day = remainder + 1;
-
-    const dayEvents = getFixedEvents(monthIndex, day, derivedYear, gmEnabled);
+    const dayEvents = getFixedEvents(derivedDate.monthIndex, derivedDate.day, derivedDate.year, gmEnabled);
     for (const event of dayEvents) {
       if (!results.some((existing) => existing.id === event.id)) results.push(event);
       if (results.length >= limit) break;

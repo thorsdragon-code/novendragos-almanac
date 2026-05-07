@@ -8,10 +8,11 @@ import { EventPanel } from "@/components/EventPanel";
 import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
+import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
-import { getFixedEvents } from "@/lib/eventEngine";
+import { getEventsForDate } from "@/lib/eventEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
 import type { AlmanacDate } from "@/types/almanac";
@@ -28,8 +29,8 @@ export default function HomePage() {
   const doy = dayOfYear(date.monthIndex, date.day);
 
   const todaysEvents = useMemo(
-    () => getFixedEvents(date.monthIndex, date.day, date.year, gmEnabled),
-    [date.monthIndex, date.day, date.year, gmEnabled]
+    () => getEventsForDate(date, gmEnabled),
+    [date, gmEnabled]
   );
 
   const weather = useMemo(
@@ -99,6 +100,9 @@ export default function HomePage() {
           <EventPanel events={todaysEvents} gmEnabled={gmEnabled} />
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
         </section>
+
+
+        <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} />
 
         <section className="forecast-section">
           <MoonForecastPanel date={date} moons={almanacData.moons} />
