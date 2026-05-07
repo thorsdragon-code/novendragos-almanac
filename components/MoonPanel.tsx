@@ -96,7 +96,6 @@ export function MoonPanel({ moons, epoch }: Props) {
                 <div className="moon-phase-label">{phase.phaseName}</div>
                 <div>Illumination: {phase.illuminationPercent}%</div>
                 <div>Cycle: {moon.cycleDays} days</div>
-                <div>Phase Position: {phase.position.toFixed(2)} ({(phase.normalized * 100).toFixed(1)}%)</div>
               </div>
             </article>
           );

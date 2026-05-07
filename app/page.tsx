@@ -10,7 +10,7 @@ import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
-import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getFixedEvents } from "@/lib/eventEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
@@ -25,7 +25,6 @@ export default function HomePage() {
 
   const monthName = getMonthName(date.monthIndex);
   const weekday = getWeekday(date.epoch);
-  const eraName = getEra(date.epoch).name;
   const doy = dayOfYear(date.monthIndex, date.day);
 
   const todaysEvents = useMemo(
@@ -89,12 +88,10 @@ export default function HomePage() {
           title={almanacEntry.title}
           entry={almanacEntry.entry}
           date={date}
-          regionName={selectedRegion.name}
-          weatherCode={weather.weatherCode}
         />
 
         <section className="primary-grid">
-          <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
+          <DatePanel date={date} monthName={monthName} weekday={weekday} dayOfYear={doy} />
           <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
         </section>
 
