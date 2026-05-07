@@ -89,7 +89,10 @@
       "phaseShift": -1,
       "granularity": 40,
       "color": "#ffffff",
-      "shadowColor": "#292b4a"
+      "shadowColor": "#292b4a",
+      "relativeSize": "large",
+      "tidalWeight": 3,
+      "tidalStyle": "slow dominant tide"
     },
     {
       "name": "Kirmia",
@@ -97,7 +100,10 @@
       "phaseShift": 0,
       "granularity": 24,
       "color": "#ffffff",
-      "shadowColor": "#292b4a"
+      "shadowColor": "#292b4a",
+      "relativeSize": "medium",
+      "tidalWeight": 2,
+      "tidalStyle": "regular civic tide"
     },
     {
       "name": "Talas",
@@ -105,7 +111,10 @@
       "phaseShift": 1,
       "granularity": 8,
       "color": "#ffffff",
-      "shadowColor": "#292b4a"
+      "shadowColor": "#292b4a",
+      "relativeSize": "small",
+      "tidalWeight": 1,
+      "tidalStyle": "fast pulse tide"
     }
   ],
   "clock": {
@@ -198,7 +207,12 @@
     {
       "id": "platinus",
       "name": "Platinus",
-      "climateProfile": "capital-temperate-civic"
+      "climateProfile": "capital-temperate-civic",
+      "climateZone": "temperate coastal civic capital",
+      "waterInfluence": "river-mouth / harbor / lake-inlet",
+      "stellarInfluence": "blue-white star, hard glare, cool spectral haze",
+      "tidalInfluence": "three-moon interference affecting harbor, canals, mist, floodgates, and sluice pressure",
+      "terrainInfluence": "eastern coastal lowland with western mountain moderation"
     },
     {
       "id": "meridex",

@@ -32,7 +32,7 @@ export default function HomePage() {
   );
 
   const weather = useMemo(
-    () => getWeatherForDate(date, selectedRegionId, almanacData.weatherProfiles),
+    () => getWeatherForDate(date, selectedRegionId, almanacData.weatherProfiles, almanacData.moons),
     [date, selectedRegionId]
   );
 
@@ -69,7 +69,7 @@ export default function HomePage() {
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
         </div>
 
-        <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} />
+        <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />
 
         <MoonForecastPanel date={date} moons={almanacData.moons} />
       </div>
