@@ -197,7 +197,7 @@
         "Temple activity",
         "Brotherhood presence"
       ],
-      "almanacNote": "Temples and civic halls mark renewed service beneath Midasaura’s order. Brotherhood patrols stand visible at bridge crossings and court approaches.",
+      "almanacNote": "Temples and civic halls mark renewed service beneath Midasaura\u2019s order. Brotherhood patrols stand visible at bridge crossings and court approaches.",
       "status": "canon"
     },
     {
@@ -209,8 +209,9 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "fixed-date-pending",
-        "note": "exact date pending"
+        "kind": "fixed",
+        "monthIndex": 2,
+        "day": 9
       },
       "tableEffects": [
         "Temple activity",
@@ -218,7 +219,7 @@
         "rumors"
       ],
       "almanacNote": "River shrines receive first offerings before market bell. Bakers and grain factors extend public stalls through the second watch.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "high-sun-mark",
@@ -232,8 +233,9 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "fixed-date-pending",
-        "note": "exact date pending"
+        "kind": "fixed",
+        "monthIndex": 5,
+        "day": 17
       },
       "tableEffects": [
         "Weather",
@@ -241,7 +243,7 @@
         "skyship traffic"
       ],
       "almanacNote": "Travelers are advised to carry shade cloth and inspect air-dragocite fittings before ascent roads or skyship departure.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "abundance-day",
@@ -254,8 +256,15 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "seasonal-range-pending",
-        "note": "exact range pending"
+        "kind": "date-range",
+        "start": {
+          "monthIndex": 8,
+          "day": 1
+        },
+        "end": {
+          "monthIndex": 8,
+          "day": 9
+        }
       },
       "tableEffects": [
         "Markets",
@@ -263,12 +272,12 @@
         "travel"
       ],
       "almanacNote": "Market scales are witnessed at first bell as harvest wagons enter the civic squares. Grain assessors post fair-rate boards through the afternoon watch.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "jubilee-of-the-holy-orders",
       "name": "Jubilee of the Holy Orders",
-      "formerName": "All’s Holy Jubilee",
+      "formerName": "All\u2019s Holy Jubilee",
       "decision": "Rename to Jubilee of the Holy Orders",
       "primaryCategory": "Religious",
       "secondaryCategories": [
@@ -300,8 +309,10 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "week-based-pending",
-        "note": "exact rule pending"
+        "kind": "week-based",
+        "monthIndex": 3,
+        "weekday": "Kirsday",
+        "ordinal": 3
       },
       "tableEffects": [
         "Temple activity",
@@ -309,7 +320,7 @@
         "rumors"
       ],
       "almanacNote": "Temple courts receive petitions of reconciliation. Public rumor often turns toward old debts, broken oaths, and unsettled household matters.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "lifeblood-games",
@@ -322,8 +333,15 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "seasonal-range-pending",
-        "note": "exact range pending"
+        "kind": "date-range",
+        "start": {
+          "monthIndex": 4,
+          "day": 12
+        },
+        "end": {
+          "monthIndex": 4,
+          "day": 18
+        }
       },
       "tableEffects": [
         "Markets",
@@ -331,7 +349,7 @@
         "adventure hooks"
       ],
       "almanacNote": "Training courts open early for witnessed contests under civic marshal review. Supply merchants and armor factors extend licensed stalls along parade lanes.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "moonlight-festival",
@@ -344,8 +362,9 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "moon-based-pending",
-        "note": "exact moon condition pending"
+        "kind": "moon-based",
+        "monthIndex": 9,
+        "rule": "first-all-waxing-visible"
       },
       "tableEffects": [
         "Temple activity",
@@ -353,7 +372,7 @@
         "rumors"
       ],
       "almanacNote": "Moonward observances begin at dusk as temple bells mark the upper watch. Harbor talk often turns to omens, currents, and night-road fortunes.",
-      "status": "pending-canon"
+      "status": "canon"
     },
     {
       "id": "firstfruit",
@@ -388,16 +407,23 @@
       "visibility": "public",
       "gmEvent": false,
       "recurrence": {
-        "kind": "fixed-date-pending",
-        "note": "exact date pending"
+        "kind": "date-range",
+        "start": {
+          "monthIndex": 10,
+          "day": 33
+        },
+        "end": {
+          "monthIndex": 11,
+          "day": 5
+        }
       },
       "tableEffects": [
         "Markets",
         "travel",
         "public mood"
       ],
-      "almanacNote": "Civic offices post end-cycle notices while temple readers mark final petitions of the term. Carters and ferries publish reduced routes through evening watch.",
-      "status": "pending-canon"
+      "almanacNote": "Final civic reckoning of the year: ledgers closed, debts witnessed, household lamps inspected, unresolved petitions carried forward.",
+      "status": "canon"
     },
     {
       "id": "platinus-flicker",
@@ -422,20 +448,12 @@
         "Brotherhood presence"
       ],
       "almanacNote": "Public reports describe only a civic irregularity.",
-      "gmNote": "The city’s dragocite works fail for three heartbeats under impossible moon alignment.",
+      "gmNote": "The city\u2019s dragocite works fail for three heartbeats under impossible moon alignment.",
       "triggered": false,
       "status": "canon"
     }
   ],
-  "complexEventsPendingReview": [
-    "Feast of Indarra",
-    "Midsummer",
-    "Abundance Day",
-    "Balance Restoration",
-    "Lifeblood Games",
-    "Moonlight Festival",
-    "The Closing"
-  ],
+  "complexEventsPendingReview": [],
   "regions": [
     {
       "id": "platinus",

@@ -27,10 +27,10 @@ export type EventCategory =
 
 export type EventRecurrence =
   | { kind: "fixed-date"; monthIndex: number; day: number }
-  | { kind: "fixed-date-pending"; note: string }
-  | { kind: "seasonal-range-pending"; note: string }
-  | { kind: "week-based-pending"; note: string }
-  | { kind: "moon-based-pending"; note: string }
+  | { kind: "fixed"; monthIndex: number; day: number }
+  | { kind: "date-range"; start: { monthIndex: number; day: number }; end: { monthIndex: number; day: number } }
+  | { kind: "week-based"; monthIndex: number; weekday: string; ordinal: number }
+  | { kind: "moon-based"; monthIndex: number; rule: "first-all-waxing-visible" }
   | { kind: "date-specific"; year: number; monthIndex: number; day: number };
 
 export type AlmanacEvent = {
