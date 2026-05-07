@@ -1,20 +1,29 @@
-import type { FixedEvent } from "@/types/almanac";
+import type { AlmanacEvent } from "@/types/almanac";
 
 type Props = {
-  events: FixedEvent[];
+  events: AlmanacEvent[];
+  gmEnabled: boolean;
 };
 
-export function EventPanel({ events }: Props) {
+export function EventPanel({ events, gmEnabled }: Props) {
   return (
-    <section className="panel">
-      <h2>Events</h2>
+    <section className="panel events-panel">
+      <h2>Festival Register</h2>
       {events.length === 0 ? (
         <p>No events for this date.</p>
       ) : (
-        <ul>
+        <ul className="event-list">
           {events.map((event) => (
-            <li key={`${event.name}-${event.monthIndex}-${event.day}`}>
-              {event.name} ({event.visibility})
+            <li key={event.id} className={`event-card ${gmEnabled && (event.gmEvent || event.visibility === "conditional") ? "event-card-gm" : ""}`}>
+              <div className="event-header-row">
+                <strong>{event.name}</strong>
+                <span className="event-badge">{event.primaryCategory}</span>
+              </div>
+              {event.secondaryCategories.length > 0 ? <p className="event-secondary">Secondary: {event.secondaryCategories.join(", ")}</p> : null}
+              {gmEnabled ? <p className="event-visibility">Visibility: {event.visibility}</p> : null}
+              <div className="event-effects">{event.tableEffects.map((effect) => <span key={`${event.id}-${effect}`} className="event-effect-tag">{effect}</span>)}</div>
+              <p className="event-note">{event.almanacNote}</p>
+              {gmEnabled && event.gmNote ? <p className="event-gm-note">GM Note: {event.gmNote}</p> : null}
             </li>
           ))}
         </ul>
