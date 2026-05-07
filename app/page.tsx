@@ -8,6 +8,7 @@ import { EventPanel } from "@/components/EventPanel";
 import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
+import { SessionBriefPanel } from "@/components/SessionBriefPanel";
 import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
@@ -89,6 +90,16 @@ export default function HomePage() {
           title={almanacEntry.title}
           entry={almanacEntry.entry}
           date={date}
+        />
+
+        <SessionBriefPanel
+          date={date}
+          region={selectedRegion}
+          moons={almanacData.moons}
+          weather={weather}
+          events={todaysEvents}
+          almanacEntry={almanacEntry}
+          gmEnabled={gmEnabled}
         />
 
         <section className="primary-grid">
