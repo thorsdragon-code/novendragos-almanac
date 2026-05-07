@@ -285,3 +285,34 @@ input[type="number"] {
   margin: 0.7rem 0 0;
   font-size: 0.85rem;
 }
+
+.weather-panel {
+  border-color: #5b6f97;
+  background: linear-gradient(180deg, #1a2547d9, #131c38e0);
+}
+
+.weather-region {
+  margin: 0 0 0.7rem;
+  font-weight: 700;
+  color: #d8ecff;
+  letter-spacing: 0.02em;
+}
+
+.weather-list {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.weather-list strong {
+  color: #d6e4ff;
+}
+
+.weather-note {
+  margin: 0.85rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid #44577d;
+  color: #b8cae8;
+  font-size: 0.92rem;
+}

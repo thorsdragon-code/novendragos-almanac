@@ -1,0 +1,32 @@
+import type { WeatherResult } from "@/types/almanac";
+
+type Props = {
+  weather: WeatherResult;
+};
+
+export function WeatherPanel({ weather }: Props) {
+  return (
+    <section className="panel weather-panel">
+      <h2>Weather</h2>
+      <p className="weather-region">{weather.regionName}</p>
+      <ul className="weather-list">
+        <li>
+          <strong>Temperature:</strong> {weather.temperatureBand}
+        </li>
+        <li>
+          <strong>Condition:</strong> {weather.condition}
+        </li>
+        <li>
+          <strong>Wind:</strong> {weather.wind}
+        </li>
+        <li>
+          <strong>Precipitation:</strong> {weather.precipitation}
+        </li>
+        <li>
+          <strong>Visibility:</strong> {weather.visibility}
+        </li>
+      </ul>
+      <p className="weather-note">{weather.civicNote}</p>
+    </section>
+  );
+}
