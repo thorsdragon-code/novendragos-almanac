@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AlmanacEntryPanel } from "@/components/AlmanacEntryPanel";
 import { DatePanel } from "@/components/DatePanel";
 import { DateControls } from "@/components/DateControls";
 import { EventPanel } from "@/components/EventPanel";
@@ -11,6 +12,7 @@ import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getFixedEvents } from "@/lib/eventEngine";
+import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
@@ -34,6 +36,24 @@ export default function HomePage() {
   const weather = useMemo(
     () => getWeatherForDate(date, selectedRegionId, almanacData.weatherProfiles, almanacData.moons),
     [date, selectedRegionId]
+  );
+
+  const selectedRegion = useMemo(
+    () => almanacData.regions.find((region) => region.id === selectedRegionId) ?? almanacData.regions[0],
+    [selectedRegionId]
+  );
+
+  const almanacEntry = useMemo(
+    () =>
+      generateDailyAlmanacEntry({
+        date,
+        region: selectedRegion,
+        moons: almanacData.moons,
+        weather,
+        events: todaysEvents,
+        gmEnabled
+      }),
+    [date, selectedRegion, weather, todaysEvents, gmEnabled]
   );
 
   return (
@@ -64,6 +84,14 @@ export default function HomePage() {
 
           <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
         </div>
+
+        <AlmanacEntryPanel
+          title={almanacEntry.title}
+          entry={almanacEntry.entry}
+          date={date}
+          regionName={selectedRegion.name}
+          weatherCode={weather.weatherCode}
+        />
 
         <section className="primary-grid">
           <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
