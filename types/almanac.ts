@@ -48,13 +48,17 @@ export type WeatherProfile = {
 };
 
 export type WeatherResult = {
+  dateEpoch: number;
   regionName: string;
+  weatherCode: string;
+  weatherIndex: number;
   temperatureBand: string;
   condition: string;
   wind: string;
   precipitation: string;
   visibility: string;
   civicNote: string;
+  dailyVariationNote: string;
 };
 
 export type AlmanacData = {

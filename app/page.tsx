@@ -8,6 +8,7 @@ import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
+import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getFixedEvents } from "@/lib/eventEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
@@ -65,8 +66,10 @@ export default function HomePage() {
           />
           <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
           <EventPanel events={todaysEvents} />
-          <WeatherPanel weather={weather} />
+          <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
         </div>
+
+        <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} />
 
         <MoonForecastPanel date={date} moons={almanacData.moons} />
       </div>

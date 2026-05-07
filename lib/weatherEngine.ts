@@ -17,45 +17,31 @@ function seededUnitInterval(seed: number): number {
   return value / 2147483647;
 }
 
-function chooseByWeight(entries: WeatherConditionSet[], seed: number): WeatherConditionSet {
+function seededIndex(seed: number, length: number): number {
+  if (length <= 0) {
+    return 0;
+  }
+  return Math.floor(seededUnitInterval(seed) * length) % length;
+}
+
+function chooseByWeight(entries: WeatherConditionSet[], seed: number): { selected: WeatherConditionSet; index: number } {
   const totalWeight = entries.reduce((sum, entry) => sum + entry.weight, 0);
   if (totalWeight <= 0) {
-    return entries[0];
+    return { selected: entries[0], index: 0 };
   }
 
   const threshold = seededUnitInterval(seed) * totalWeight;
   let cumulative = 0;
 
-  for (const entry of entries) {
+  for (let index = 0; index < entries.length; index += 1) {
+    const entry = entries[index];
     cumulative += entry.weight;
     if (threshold <= cumulative) {
-      return entry;
+      return { selected: entry, index };
     }
   }
 
-  return entries[entries.length - 1];
-}
-
-export function selectWeatherCondition(epoch: number, regionId: string, profile: WeatherProfile): WeatherConditionSet {
-  const monthPlan = profile.monthlyTendencies[epochToMonthIndex(epoch)] ?? profile.monthlyTendencies[0];
-  const regionHash = hashString(regionId);
-  const seed = epoch * 1013 + regionHash * 37 + profile.seedOffset;
-
-  const rarityRoll = seededUnitInterval(seed + 19);
-  let bucket = profile.commonConditions;
-
-  if (rarityRoll >= 0.98) {
-    bucket = profile.rareConditions;
-  } else if (rarityRoll >= 0.77) {
-    bucket = profile.uncommonConditions;
-  }
-
-  const combined = bucket.map((entry) => {
-    const monthWeightBoost = monthPlan.conditionBias[entry.condition] ?? 0;
-    return { ...entry, weight: Math.max(1, entry.weight + monthWeightBoost) };
-  });
-
-  return chooseByWeight(combined, seed + 211);
+  return { selected: entries[entries.length - 1], index: entries.length - 1 };
 }
 
 function epochToMonthIndex(epoch: number): number {
@@ -68,27 +54,89 @@ function epochToMonthIndex(epoch: number): number {
   return Math.floor(normalizedYearDay / monthLength);
 }
 
+function getDailyVariationNotes(regionId: string): string[] {
+  const shared = [
+    "Lamp crews report mild condensation along upper housings.",
+    "Bridge wardens mark slick stone along north-facing stairs.",
+    "Sluice crews reduce flow by one interval before second watch.",
+    "Street stewards rotate canvas awnings to preserve dry lanes.",
+    "Canal rung-bells are struck early to warn narrow-walk traffic.",
+    "Cobbled plazas receive a sanded pass before midday market."
+  ];
+
+  if (regionId === "platinus") {
+    return [
+      ...shared,
+      "Platinus watchtowers adjust mirrored shutters for glare control.",
+      "Upper-vault couriers reroute through covered spans at first bell."
+    ];
+  }
+
+  if (regionId === "meridex") {
+    return [
+      ...shared,
+      "Meridex quaymasters hold third-horn docking until spray abates.",
+      "Harbor chains are tensioned one notch ahead of evening patrol."
+    ];
+  }
+
+  return [
+    ...shared,
+    "Depth lanterns are trimmed low to avoid fog bloom near vents.",
+    "Shadowmere gate clerks issue caution chalk along steep cutways."
+  ];
+}
+
 export function getWeatherForDate(date: AlmanacDate, regionId: string, weatherProfiles: WeatherProfile[]): WeatherResult {
   const profile = weatherProfiles.find((entry) => entry.regionId === regionId) ?? weatherProfiles[0];
-  const monthTendency = profile.monthlyTendencies[date.monthIndex] ?? profile.monthlyTendencies[0];
-  const selectedCondition = selectWeatherCondition(date.epoch, regionId, profile);
+  const monthIndex = date.monthIndex ?? epochToMonthIndex(date.epoch);
+  const monthTendency = profile.monthlyTendencies[monthIndex] ?? profile.monthlyTendencies[0];
 
-  const seed = date.epoch * 149 + hashString(regionId) * 17 + profile.seedOffset;
-  const wind = profile.windBands[Math.floor(seededUnitInterval(seed + 37) * profile.windBands.length)] ?? profile.windBands[0];
-  const precipitation =
-    profile.precipitationBands[Math.floor(seededUnitInterval(seed + 71) * profile.precipitationBands.length)] ??
-    profile.precipitationBands[0];
-  const visibility =
-    profile.visibilityBands[Math.floor(seededUnitInterval(seed + 131) * profile.visibilityBands.length)] ??
-    profile.visibilityBands[0];
+  const regionHash = hashString(regionId);
+  const baseSeed = normalizeSeed(
+    date.epoch * 92821 + regionHash * 6899 + monthIndex * 1297 + profile.seedOffset * 97 + 131
+  );
+
+  const rarityRoll = seededUnitInterval(baseSeed + 101);
+  let conditionBucket = profile.commonConditions;
+  if (rarityRoll >= 0.975) {
+    conditionBucket = profile.rareConditions;
+  } else if (rarityRoll >= 0.72) {
+    conditionBucket = profile.uncommonConditions;
+  }
+
+  const weightedConditions = conditionBucket.map((entry) => {
+    const monthWeightBoost = monthTendency.conditionBias[entry.condition] ?? 0;
+    return { ...entry, weight: Math.max(1, entry.weight + monthWeightBoost) };
+  });
+
+  const conditionPick = chooseByWeight(weightedConditions, baseSeed + 307);
+  const windIndex = seededIndex(baseSeed + 907, profile.windBands.length);
+  const precipitationIndex = seededIndex(baseSeed + 1303, profile.precipitationBands.length);
+  const visibilityIndex = seededIndex(baseSeed + 1777, profile.visibilityBands.length);
+  const infrastructureIndex = seededIndex(baseSeed + 2339, profile.infrastructureNotes.length);
+
+  const dailyVariationNotes = getDailyVariationNotes(profile.regionId);
+  const variationIndex = seededIndex(baseSeed + 3209, dailyVariationNotes.length);
+
+  const weatherIndex =
+    (conditionPick.index + 1) * 10000 +
+    (windIndex + 1) * 1000 +
+    (precipitationIndex + 1) * 100 +
+    (visibilityIndex + 1) * 10 +
+    (variationIndex + 1);
 
   return {
+    dateEpoch: date.epoch,
     regionName: profile.regionName,
+    weatherCode: `${profile.regionId.toUpperCase()}-${date.epoch}-${weatherIndex}`,
+    weatherIndex,
     temperatureBand: monthTendency.temperatureBand,
-    condition: selectedCondition.condition,
-    wind,
-    precipitation,
-    visibility,
-    civicNote: selectedCondition.civicNote
+    condition: conditionPick.selected.condition,
+    wind: profile.windBands[windIndex] ?? profile.windBands[0],
+    precipitation: profile.precipitationBands[precipitationIndex] ?? profile.precipitationBands[0],
+    visibility: profile.visibilityBands[visibilityIndex] ?? profile.visibilityBands[0],
+    civicNote: profile.infrastructureNotes[infrastructureIndex] ?? conditionPick.selected.civicNote,
+    dailyVariationNote: dailyVariationNotes[variationIndex]
   };
 }
