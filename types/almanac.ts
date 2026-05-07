@@ -1,5 +1,16 @@
 export type Month = { index: number; name: string; days: number };
-export type Moon = { name: string; cycleDays: number; phaseShift: number; color: string; shadowColor: string };
+
+export type Moon = {
+  name: string;
+  cycleDays: number;
+  phaseShift: number;
+  color: string;
+  shadowColor: string;
+  relativeSize?: "large" | "medium" | "small" | string;
+  tidalWeight?: number;
+  tidalStyle?: string;
+};
+
 export type Era = { index: number; name: string; startDate: { epoch: number } };
 export type EventVisibility = "public" | "gm";
 export type FixedEvent = {
@@ -10,7 +21,17 @@ export type FixedEvent = {
   visibility: EventVisibility;
   year?: number;
 };
-export type Region = { id: string; name: string; climateProfile: string };
+
+export type Region = {
+  id: string;
+  name: string;
+  climateProfile: string;
+  climateZone?: string;
+  waterInfluence?: string;
+  stellarInfluence?: string;
+  tidalInfluence?: string;
+  terrainInfluence?: string;
+};
 
 export type AlmanacDate = {
   year: number;
@@ -47,6 +68,8 @@ export type WeatherProfile = {
   infrastructureNotes: string[];
 };
 
+export type TidalIntensity = "low" | "moderate" | "strong" | "exceptional";
+
 export type WeatherResult = {
   dateEpoch: number;
   regionName: string;
@@ -59,6 +82,9 @@ export type WeatherResult = {
   visibility: string;
   civicNote: string;
   dailyVariationNote: string;
+  tidalIntensity?: TidalIntensity;
+  tidalPhrase?: string;
+  stellarEffect?: string;
 };
 
 export type AlmanacData = {
