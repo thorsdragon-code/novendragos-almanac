@@ -7,8 +7,6 @@ export function WeatherPanel({ weather }: Props) {
     <section className="panel weather-panel">
       <h2>Weather</h2>
       <p className="weather-region">{weather.regionName}</p>
-      <p className="weather-record"><strong>Weather Record:</strong> {weather.dateEpoch}</p>
-      <p className="weather-record"><strong>Civic Weather Index:</strong> {weather.weatherCode}</p>
       <ul className="weather-list">
         <li><strong>Temperature:</strong> {weather.temperatureBand}</li>
         <li><strong>Condition:</strong> {weather.condition}</li>
