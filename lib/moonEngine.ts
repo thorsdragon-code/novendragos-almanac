@@ -59,3 +59,8 @@ export function moonPhasePosition(epoch: number, moon: Moon): MoonPhase {
     isWaxing
   };
 }
+
+
+export function getMoonPhasesForDate(epoch: number, moons: Moon[]): MoonPhase[] {
+  return moons.map((moon) => moonPhasePosition(epoch, moon));
+}

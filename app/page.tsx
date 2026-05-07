@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { DatePanel } from "@/components/DatePanel";
+import { DateControls } from "@/components/DateControls";
 import { EventPanel } from "@/components/EventPanel";
 import { MoonPanel } from "@/components/MoonPanel";
+import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
 import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getFixedEvents } from "@/lib/eventEngine";
@@ -36,7 +38,7 @@ export default function HomePage() {
 
         <div className="controls">
           <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
-          <button className="secondary" onClick={() => setDate(initialDate)}>Reset Date</button>
+          <button className="secondary" onClick={() => setDate(initialDate)}>Reset Campaign Date</button>
 
           <label className="toggle">
             <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
@@ -44,6 +46,8 @@ export default function HomePage() {
             <span>GM Events</span>
           </label>
         </div>
+
+        <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
 
         <div className="grid">
           <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
@@ -59,6 +63,8 @@ export default function HomePage() {
             <p>Weather engine pending.</p>
           </section>
         </div>
+
+        <MoonForecastPanel date={date} moons={almanacData.moons} />
       </div>
     </main>
   );

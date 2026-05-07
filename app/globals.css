@@ -223,3 +223,65 @@ select {
 @media (max-width: 620px) {
   .toggle { margin-left: 0; }
 }
+
+input[type="number"] {
+  color: var(--text-main);
+  border: 1px solid #5c688d;
+  border-radius: 9px;
+  padding: 0.48rem 0.6rem;
+  background: linear-gradient(180deg, #273357, #1f2845);
+}
+
+.date-controls-panel { margin: 0 0 1rem; }
+
+.date-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.7rem;
+  align-items: end;
+}
+
+.date-controls-grid label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.validation-message {
+  margin: 0.65rem 0 0;
+  color: #ffd0d0;
+}
+
+.forecast-panel { margin-top: 1rem; }
+.forecast-wrap { overflow-x: auto; }
+
+.forecast-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 880px;
+  background: linear-gradient(180deg, #1f2748a8, #131a34a8);
+  border: 1px solid #4b5882;
+}
+
+.forecast-table th,
+.forecast-table td {
+  border: 1px solid #3b476d;
+  padding: 0.5rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.88rem;
+}
+
+.forecast-table th {
+  color: #d6e7ff;
+  background: #273154;
+  letter-spacing: 0.03em;
+}
+
+.forecast-row--notable { background: #2e3b5f80; }
+.forecast-row--double { background: #3f4f7f90; }
+.forecast-row--triple { background: #4f5c9ab0; }
+
+.forecast-legend {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+}

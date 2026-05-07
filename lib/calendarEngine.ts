@@ -39,6 +39,49 @@ export function advanceOneDay(date: AlmanacDate): AlmanacDate {
   };
 }
 
+
+
+export function isValidDate(year: number, monthIndex: number, day: number): boolean {
+  if (!Number.isInteger(year) || !Number.isInteger(monthIndex) || !Number.isInteger(day)) {
+    return false;
+  }
+
+  const month = almanacData.calendar.months[monthIndex];
+  return Boolean(month) && day >= 1 && day <= month.days;
+}
+
+function daysFromYearStart(monthIndex: number, day: number): number {
+  return dayOfYear(monthIndex, day) - 1;
+}
+
+export function daysBetweenDates(
+  sourceYear: number,
+  sourceMonthIndex: number,
+  sourceDay: number,
+  targetYear: number,
+  targetMonthIndex: number,
+  targetDay: number
+): number {
+  const sourceAbsolute = sourceYear * almanacData.calendar.yearLengthDays + daysFromYearStart(sourceMonthIndex, sourceDay);
+  const targetAbsolute = targetYear * almanacData.calendar.yearLengthDays + daysFromYearStart(targetMonthIndex, targetDay);
+  return targetAbsolute - sourceAbsolute;
+}
+
+export function setDateFromParts(year: number, monthIndex: number, day: number, currentDate: AlmanacDate): AlmanacDate {
+  if (!isValidDate(year, monthIndex, day)) {
+    return currentDate;
+  }
+
+  const delta = daysBetweenDates(currentDate.year, currentDate.monthIndex, currentDate.day, year, monthIndex, day);
+
+  return {
+    ...currentDate,
+    year,
+    monthIndex,
+    day,
+    epoch: currentDate.epoch + delta
+  };
+}
 export function getWeekday(epoch: number): string {
   const weekdays = almanacData.calendar.weekdays;
   const index = ((epoch % weekdays.length) + weekdays.length) % weekdays.length;
