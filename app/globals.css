@@ -167,7 +167,8 @@ select {
 .panel p, .panel li, .panel label { color: var(--text-muted); }
 
 .moons { display: grid; gap: 0.7rem; }
-.moon-row {
+
+.moon-card {
   display: flex;
   gap: 0.85rem;
   align-items: center;
@@ -178,13 +179,41 @@ select {
 }
 
 .moon-disc {
-  width: 74px;
-  height: 74px;
+  --phase: 0;
+  --illumination: 0;
+  --moon-size: 58px;
+  --moon-lit: #dfeeff;
+  --moon-shadow: #081224;
+  width: var(--moon-size);
+  height: var(--moon-size);
   border-radius: 50%;
-  border: 1px solid #b2c0d6;
-  background:
-    radial-gradient(circle at 30% 28%, #f8fbff 0%, #dce8ff 34%, #aeb7c5 65%, #7d8695 100%);
-  box-shadow: 0 0 18px #b5ddff2e, inset -10px -10px 20px #3b4454a8;
+  position: relative;
+  border: 1px solid #9eb4d4;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #f3f8ff 0%, var(--moon-lit) 60%, #b9d1ea 100%);
+  box-shadow: 0 0 16px #8ec4ff30, inset -6px -7px 14px #1f334d90;
+}
+
+.moon-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--moon-shadow);
+  transform-origin: center;
+  transform: translateX(calc((1 - var(--illumination) / 100) * 50%));
+}
+
+.moon-card--waning .moon-disc::after {
+  transform: translateX(calc((var(--illumination) / 100 - 1) * 50%));
+}
+
+.moon-card--new .moon-disc::after {
+  transform: translateX(0%);
+}
+
+.moon-card--full .moon-disc::after {
+  transform: translateX(50%);
 }
 
 .moon-meta strong { color: var(--stone); }
