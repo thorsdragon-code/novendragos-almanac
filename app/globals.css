@@ -166,57 +166,95 @@ select {
 
 .panel p, .panel li, .panel label { color: var(--text-muted); }
 
-.moons { display: grid; gap: 0.7rem; }
+.moon-panel { border-color: #5a6993; }
+
+.moons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
 
 .moon-card {
-  display: flex;
-  gap: 0.85rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
   align-items: center;
-  padding: 0.65rem;
-  border: 1px solid #3d4a6f;
-  border-radius: 10px;
-  background: #10172f7d;
+  padding: 0.9rem;
+  border: 1px solid #42517a;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #121a33cc, #0f162dc7);
+  box-shadow: inset 0 0 0 1px #d2e7ff10;
+}
+
+.moon-visual {
+  --moon-size: 68px;
+  inline-size: var(--moon-size);
+  block-size: var(--moon-size);
+  min-inline-size: var(--moon-size);
 }
 
 .moon-disc {
-  --phase: 0;
-  --illumination: 0;
-  --moon-size: 58px;
-  --moon-lit: #dfeeff;
-  --moon-shadow: #081224;
-  width: var(--moon-size);
-  height: var(--moon-size);
-  border-radius: 50%;
-  position: relative;
-  border: 1px solid #9eb4d4;
-  overflow: hidden;
-  background: radial-gradient(circle at 35% 30%, #f3f8ff 0%, var(--moon-lit) 60%, #b9d1ea 100%);
-  box-shadow: 0 0 16px #8ec4ff30, inset -6px -7px 14px #1f334d90;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  filter: drop-shadow(0 0 10px #7ab6ee33);
 }
 
-.moon-disc::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--moon-shadow);
-  transform-origin: center;
-  transform: translateX(calc((1 - var(--illumination) / 100) * 50%));
+.moon-light { fill: #e5efff; }
+.moon-shadow { fill: #091326; }
+.moon-rim {
+  fill: none;
+  stroke: #9cb6d8;
+  stroke-width: 1.8;
 }
 
-.moon-card--waning .moon-disc::after {
-  transform: translateX(calc((var(--illumination) / 100 - 1) * 50%));
+.moon-meta {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.91rem;
 }
 
-.moon-card--new .moon-disc::after {
-  transform: translateX(0%);
+.moon-meta-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-.moon-card--full .moon-disc::after {
-  transform: translateX(50%);
+.moon-meta strong {
+  color: var(--stone);
+  font-size: 1.06rem;
+  letter-spacing: 0.02em;
 }
 
-.moon-meta strong { color: var(--stone); }
+.moon-size-label {
+  color: #bdd9fa;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.moon-subtitle {
+  color: #9cb3d6;
+  font-size: 0.82rem;
+}
+
+.moon-phase-label {
+  color: #d9ebff;
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .moon-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .moon-meta { justify-items: center; }
+}
+
 
 .weather-card p { margin: 0; }
 
