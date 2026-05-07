@@ -1,0 +1,66 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { DatePanel } from "@/components/DatePanel";
+import { EventPanel } from "@/components/EventPanel";
+import { MoonPanel } from "@/components/MoonPanel";
+import { RegionPanel } from "@/components/RegionPanel";
+import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { getFixedEvents } from "@/lib/eventEngine";
+import type { AlmanacDate } from "@/types/almanac";
+
+const initialDate: AlmanacDate = { ...almanacData.currentDate };
+
+export default function HomePage() {
+  const [date, setDate] = useState<AlmanacDate>(initialDate);
+  const [gmEnabled, setGmEnabled] = useState(false);
+  const [selectedRegionId, setSelectedRegionId] = useState(almanacData.regions[0]?.id ?? "");
+
+  const monthName = getMonthName(date.monthIndex);
+  const weekday = getWeekday(date.epoch);
+  const eraName = getEra(date.epoch).name;
+  const doy = dayOfYear(date.monthIndex, date.day);
+
+  const todaysEvents = useMemo(
+    () => getFixedEvents(date.monthIndex, date.day, date.year, gmEnabled),
+    [date.monthIndex, date.day, date.year, gmEnabled]
+  );
+
+  return (
+    <main>
+      <header className="header">
+        <h1>Novendragos Almanac</h1>
+        <div className="subtitle">Calendar, Moon Phase, and Civic Weather Companion.</div>
+      </header>
+
+      <div className="controls">
+        <button className="btn" onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
+        <button className="btn secondary" onClick={() => setDate(initialDate)}>Reset Date</button>
+
+        <label className="gm-toggle">
+          <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
+          <span className="switch" aria-hidden="true" />
+          <span>GM Events</span>
+        </label>
+      </div>
+
+      <div className="grid">
+        <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
+
+        <RegionPanel
+          regions={almanacData.regions}
+          selectedRegionId={selectedRegionId}
+          onChange={setSelectedRegionId}
+        />
+
+        <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
+        <EventPanel events={todaysEvents} />
+
+        <section className="panel weather-panel">
+          <h2>Weather</h2>
+          <p>Weather engine pending.</p>
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,173 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg-deep: #090e1f;
+  --bg-mid: #111a36;
+  --bg-violet: #1d1f49;
+  --stone: #d8dbe4;
+  --muted-stone: #a9b1c6;
+  --metal: #1e293b;
+  --metal-2: #27354d;
+  --line: #3e4d6c;
+  --dragocite: #cde3ff;
+  --dragocite-glow: rgba(147, 197, 253, 0.28);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
+  color: var(--stone);
+  background:
+    radial-gradient(1100px 700px at 10% -10%, #2a2a63 0%, transparent 60%),
+    radial-gradient(900px 640px at 90% 0%, #1d325e 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+}
+
+.header {
+  background: linear-gradient(180deg, rgba(39, 53, 77, 0.86), rgba(18, 28, 48, 0.9));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 30px rgba(3, 7, 18, 0.35), inset 0 1px 0 rgba(205, 227, 255, 0.08);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  color: var(--muted-stone);
+  font-size: 0.95rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.85rem 0 1.1rem;
+}
+
+.btn {
+  border: 1px solid #6787b8;
+  border-radius: 10px;
+  padding: 0.52rem 0.9rem;
+  color: #eff6ff;
+  background: linear-gradient(180deg, #33578d 0%, #213e67 100%);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.2); }
+.btn:active { transform: translateY(0); }
+
+.btn.secondary {
+  background: linear-gradient(180deg, #4a566d 0%, #374153 100%);
+  border-color: #71819b;
+}
+
+.gm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.55rem 0.35rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(14, 21, 39, 0.78);
+}
+
+.gm-toggle input { display: none; }
+
+.switch {
+  width: 46px;
+  height: 24px;
+  background: #2c3952;
+  border: 1px solid #5f7191;
+  border-radius: 999px;
+  position: relative;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 0.2s ease;
+}
+
+.gm-toggle input:checked + .switch { background: #2d4f75; }
+.gm-toggle input:checked + .switch::after { transform: translateX(22px); background: #dbeafe; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(20, 29, 46, 0.94));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 8px 20px rgba(2, 6, 14, 0.25);
+}
+
+.panel h2 { margin-top: 0; font-size: 1.06rem; color: var(--dragocite); }
+
+.date-panel { grid-column: span 5; }
+.region-panel { grid-column: span 3; }
+.moon-panel { grid-column: span 4; }
+.event-panel, .weather-panel { grid-column: span 6; }
+
+.region-select {
+  margin-top: 0.3rem;
+  width: 100%;
+  background: #18243b;
+  color: var(--stone);
+  border: 1px solid #5f7191;
+  border-radius: 10px;
+  padding: 0.52rem 0.65rem;
+}
+
+.moon-list { display: grid; gap: 0.65rem; }
+.moon-card {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.65rem;
+  border: 1px solid #4a5c7f;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(30, 48, 74, 0.5), rgba(20, 30, 48, 0.55));
+}
+
+.moon-disc {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1px solid #9cb6dd;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #d8e7ff 55%, #b8cce7 100%);
+  box-shadow: 0 0 15px var(--dragocite-glow), inset -8px -12px 15px rgba(18, 30, 54, 0.22);
+  flex-shrink: 0;
+}
+
+.moon-meta { font-size: 0.9rem; color: #d3deef; }
+
+@media (max-width: 860px) {
+  .date-panel, .region-panel, .moon-panel, .event-panel, .weather-panel { grid-column: span 12; }
+}
