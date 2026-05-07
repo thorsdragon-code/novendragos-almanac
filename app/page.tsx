@@ -28,25 +28,37 @@ export default function HomePage() {
 
   return (
     <main>
-      <h1>Novendragos Almanac MVP</h1>
+      <div className="app-shell">
+        <header className="header">
+          <h1>Novendragos Civic Almanac</h1>
+          <p className="subtitle">Municipal temporal instrument, district edition.</p>
+        </header>
 
-      <div className="controls">
-        <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
-        <button className="secondary" onClick={() => setDate(initialDate)}>Reset Date</button>
-        <label>
-          <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} /> GM Events
-        </label>
-      </div>
+        <div className="controls">
+          <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
+          <button className="secondary" onClick={() => setDate(initialDate)}>Reset Date</button>
 
-      <div className="grid">
-        <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
-        <RegionPanel
-          regions={almanacData.regions}
-          selectedRegionId={selectedRegionId}
-          onChange={setSelectedRegionId}
-        />
-        <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
-        <EventPanel events={todaysEvents} />
+          <label className="toggle">
+            <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
+            <span className="toggle-track" aria-hidden="true" />
+            <span>GM Events</span>
+          </label>
+        </div>
+
+        <div className="grid">
+          <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
+          <RegionPanel
+            regions={almanacData.regions}
+            selectedRegionId={selectedRegionId}
+            onChange={setSelectedRegionId}
+          />
+          <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
+          <EventPanel events={todaysEvents} />
+          <section className="panel weather-card">
+            <h2>Weather</h2>
+            <p>Weather engine pending.</p>
+          </section>
+        </div>
       </div>
     </main>
   );
