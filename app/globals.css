@@ -143,10 +143,26 @@ select {
   background: linear-gradient(180deg, #eef6ff, #c9e3ff);
 }
 
-.grid {
+.top-stack {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.primary-grid,
+.secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 0.95rem;
+}
+
+.primary-grid {
+  margin-bottom: 0.95rem;
+}
+
+.forecast-section {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .panel {
@@ -176,7 +192,7 @@ select {
 
 .moon-card {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
   padding: 0.9rem;
@@ -191,6 +207,7 @@ select {
   inline-size: var(--moon-size);
   block-size: var(--moon-size);
   min-inline-size: var(--moon-size);
+  flex-shrink: 0;
 }
 
 .moon-disc {
@@ -212,6 +229,7 @@ select {
 .moon-meta {
   display: grid;
   gap: 0.2rem;
+  min-width: 0;
   color: var(--text-muted);
   font-size: 0.91rem;
 }
@@ -369,4 +387,23 @@ input[type="number"] {
 
 .weather-forecast-panel .forecast-table {
   min-width: 720px;
+}
+
+@media (min-width: 900px) {
+  .primary-grid {
+    grid-template-columns: minmax(260px, 0.9fr) minmax(480px, 1.7fr);
+    align-items: start;
+  }
+
+  .secondary-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .primary-grid,
+  .secondary-grid {
+    grid-template-columns: 1fr;
+  }
 }

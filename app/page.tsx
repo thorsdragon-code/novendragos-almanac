@@ -44,34 +44,46 @@ export default function HomePage() {
           <p className="subtitle">Municipal temporal instrument, district edition.</p>
         </header>
 
-        <div className="controls">
-          <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
-          <button className="secondary" onClick={() => setDate(initialDate)}>Reset Campaign Date</button>
+        <div className="top-stack">
+          <div className="controls">
+            <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
+            <button className="secondary" onClick={() => setDate(initialDate)}>Reset Campaign Date</button>
 
-          <label className="toggle">
-            <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
-            <span className="toggle-track" aria-hidden="true" />
-            <span>GM Events</span>
-          </label>
-        </div>
+            <label className="toggle">
+              <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
+              <span className="toggle-track" aria-hidden="true" />
+              <span>GM Events</span>
+            </label>
+          </div>
 
-        <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
-
-        <div className="grid">
-          <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
           <RegionPanel
             regions={almanacData.regions}
             selectedRegionId={selectedRegionId}
             onChange={setSelectedRegionId}
           />
-          <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
-          <EventPanel events={todaysEvents} />
-          <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
+
+          <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
         </div>
 
-        <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />
+        <section className="primary-grid">
+          <DatePanel date={date} monthName={monthName} weekday={weekday} eraName={eraName} dayOfYear={doy} />
+          <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
+        </section>
 
-        <MoonForecastPanel date={date} moons={almanacData.moons} />
+        <section className="secondary-grid">
+          <EventPanel events={todaysEvents} />
+          <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
+        </section>
+
+        <section className="forecast-section">
+          <MoonForecastPanel date={date} moons={almanacData.moons} />
+          <WeatherForecastPanel
+            date={date}
+            regionId={selectedRegionId}
+            weatherProfiles={almanacData.weatherProfiles}
+            moons={almanacData.moons}
+          />
+        </section>
       </div>
     </main>
   );
