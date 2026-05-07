@@ -7,8 +7,10 @@ import { EventPanel } from "@/components/EventPanel";
 import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
+import { WeatherPanel } from "@/components/WeatherPanel";
 import { advanceOneDay, almanacData, dayOfYear, getEra, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getFixedEvents } from "@/lib/eventEngine";
+import { getWeatherForDate } from "@/lib/weatherEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
 const initialDate: AlmanacDate = { ...almanacData.currentDate };
@@ -26,6 +28,11 @@ export default function HomePage() {
   const todaysEvents = useMemo(
     () => getFixedEvents(date.monthIndex, date.day, date.year, gmEnabled),
     [date.monthIndex, date.day, date.year, gmEnabled]
+  );
+
+  const weather = useMemo(
+    () => getWeatherForDate(date, selectedRegionId, almanacData.weatherProfiles),
+    [date, selectedRegionId]
   );
 
   return (
@@ -58,10 +65,7 @@ export default function HomePage() {
           />
           <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
           <EventPanel events={todaysEvents} />
-          <section className="panel weather-card">
-            <h2>Weather</h2>
-            <p>Weather engine pending.</p>
-          </section>
+          <WeatherPanel weather={weather} />
         </div>
 
         <MoonForecastPanel date={date} moons={almanacData.moons} />

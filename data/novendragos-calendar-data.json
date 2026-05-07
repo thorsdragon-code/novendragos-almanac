@@ -20,18 +20,66 @@
       "Amasday"
     ],
     "months": [
-      { "index": 0, "name": "Icetide", "days": 33 },
-      { "index": 1, "name": "Firstlight", "days": 33 },
-      { "index": 2, "name": "Seeding", "days": 33 },
-      { "index": 3, "name": "Stormburst", "days": 33 },
-      { "index": 4, "name": "Flamebreak", "days": 33 },
-      { "index": 5, "name": "Zenith", "days": 33 },
-      { "index": 6, "name": "Sunwane", "days": 33 },
-      { "index": 7, "name": "Windfall", "days": 33 },
-      { "index": 8, "name": "Reaping", "days": 33 },
-      { "index": 9, "name": "Lastlight", "days": 33 },
-      { "index": 10, "name": "Chillfall", "days": 33 },
-      { "index": 11, "name": "Midwinter", "days": 5 }
+      {
+        "index": 0,
+        "name": "Icetide",
+        "days": 33
+      },
+      {
+        "index": 1,
+        "name": "Firstlight",
+        "days": 33
+      },
+      {
+        "index": 2,
+        "name": "Seeding",
+        "days": 33
+      },
+      {
+        "index": 3,
+        "name": "Stormburst",
+        "days": 33
+      },
+      {
+        "index": 4,
+        "name": "Flamebreak",
+        "days": 33
+      },
+      {
+        "index": 5,
+        "name": "Zenith",
+        "days": 33
+      },
+      {
+        "index": 6,
+        "name": "Sunwane",
+        "days": 33
+      },
+      {
+        "index": 7,
+        "name": "Windfall",
+        "days": 33
+      },
+      {
+        "index": 8,
+        "name": "Reaping",
+        "days": 33
+      },
+      {
+        "index": 9,
+        "name": "Lastlight",
+        "days": 33
+      },
+      {
+        "index": 10,
+        "name": "Chillfall",
+        "days": 33
+      },
+      {
+        "index": 11,
+        "name": "Midwinter",
+        "days": 5
+      }
     ]
   },
   "moons": [
@@ -161,6 +209,478 @@
       "id": "shadowmere-depths",
       "name": "Shadowmere Depths",
       "climateProfile": "lower-shadowed-urban"
+    }
+  ],
+  "weatherProfiles": [
+    {
+      "regionId": "platinus",
+      "regionName": "Platinus",
+      "seedOffset": 11,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Regulated frost haze": 6,
+            "Crisp civic overcast": 3
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Crisp civic overcast": 5,
+            "Blue-white river mist": 3
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Blue-white river mist": 4
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Canal wind shear": 4
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Civic high-cloud": 5
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Civic high-cloud": 4
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Reflective lake glare": 5
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Canal wind shear": 5
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Crisp civic overcast": 4
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Blue-white river mist": 3
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Regulated frost haze": 4
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Regulated frost haze": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Crisp civic overcast",
+          "weight": 8,
+          "civicNote": "Signal towers remain at standard cadence with clear bell carry."
+        },
+        {
+          "condition": "Blue-white river mist",
+          "weight": 7,
+          "civicNote": "River bridges run reduced lantern spacing until second watch."
+        },
+        {
+          "condition": "Civic high-cloud",
+          "weight": 6,
+          "civicNote": "Transit couriers maintain normal lane priority."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Canal wind shear",
+          "weight": 5,
+          "civicNote": "Upper promenades post crosswind rail marshals."
+        },
+        {
+          "condition": "Regulated frost haze",
+          "weight": 4,
+          "civicNote": "Gate crews increase tread-salt allotments."
+        },
+        {
+          "condition": "Reflective lake glare",
+          "weight": 3,
+          "civicNote": "Clerks issue visor slips for quay labor teams."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Luminal inversion veil",
+          "weight": 2,
+          "civicNote": "Air-lamp regulators cycle beacon tone every quarter hour."
+        },
+        {
+          "condition": "Grand lock pressure fog",
+          "weight": 2,
+          "civicNote": "Harbor lifts stagger departures by district sequence."
+        }
+      ],
+      "windBands": [
+        "Still to light",
+        "Measured crosswind",
+        "Orderly gusts"
+      ],
+      "precipitationBands": [
+        "None",
+        "Fine civic drizzle",
+        "Intermittent cold rain"
+      ],
+      "visibilityBands": [
+        "Far clear",
+        "Moderate haze",
+        "Structured fog lanes"
+      ],
+      "infrastructureNotes": [
+        "Hydraulic lock crews report stable pressure.",
+        "Bridge wardens maintain normal crossing intervals."
+      ]
+    },
+    {
+      "regionId": "meridex",
+      "regionName": "Meridex",
+      "seedOffset": 29,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Regulator fog": 6
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Sluice mist": 5
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Damp stone overcast": 6
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Sluice mist": 5
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Pipeway condensation": 4
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Damp stone overcast": 4
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Cold waterworks breath": 4
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Regulator fog": 4
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Sluice mist": 4
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Damp stone overcast": 4
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Cold waterworks breath": 5
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Regulator fog": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Damp stone overcast",
+          "weight": 8,
+          "civicNote": "Street braziers remain lit through first bell."
+        },
+        {
+          "condition": "Sluice mist",
+          "weight": 7,
+          "civicNote": "Canal stairs marked with traction chalk at shift change."
+        },
+        {
+          "condition": "Regulator fog",
+          "weight": 7,
+          "civicNote": "Watch posts sound fog chimes every sixth mark."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Cold waterworks breath",
+          "weight": 5,
+          "civicNote": "Pumphouse crews rotate gloves at half watch."
+        },
+        {
+          "condition": "Pipeway condensation",
+          "weight": 4,
+          "civicNote": "Vault inspectors suspend nonessential ladder routes."
+        },
+        {
+          "condition": "Drain surge spray",
+          "weight": 3,
+          "civicNote": "Sluice foremen close lower grates to pedestrian flow."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Pressure-valve thunder",
+          "weight": 2,
+          "civicNote": "Signal ward halts cargo lifts for pressure balancing."
+        },
+        {
+          "condition": "Boiler halo rain",
+          "weight": 2,
+          "civicNote": "Civic crews shelter exposed ledgers in resin wraps."
+        }
+      ],
+      "windBands": [
+        "Still pockets",
+        "Tunnel draft",
+        "Canal gusting"
+      ],
+      "precipitationBands": [
+        "Condensation drip",
+        "Fine mistfall",
+        "Cold runoff rain"
+      ],
+      "visibilityBands": [
+        "Moderate clear",
+        "Fogged lanes",
+        "Low canal sightlines"
+      ],
+      "infrastructureNotes": [
+        "Lower pumps are on steady duty cycle.",
+        "Sluice lamps remain at fog intensity."
+      ]
+    },
+    {
+      "regionId": "shadowmere-depths",
+      "regionName": "Shadowmere Depths",
+      "seedOffset": 47,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Stale damp gloom": 6
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Lamp haze": 5
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Drainage seep": 5
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Enclosed air press": 5
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Lamp haze": 4
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Stale damp gloom": 4
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Drainage seep": 4
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Enclosed air press": 4
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Lamp haze": 4
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Drainage seep": 5
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Stale damp gloom": 5
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Lamp haze": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Stale damp gloom",
+          "weight": 8,
+          "civicNote": "Patrol pairs keep chain-lamps at close spacing."
+        },
+        {
+          "condition": "Lamp haze",
+          "weight": 8,
+          "civicNote": "Watch beacons burn amber to preserve sightlines."
+        },
+        {
+          "condition": "Drainage seep",
+          "weight": 7,
+          "civicNote": "Walkways post seep markers along lower arches."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Enclosed air press",
+          "weight": 5,
+          "civicNote": "Vent stewards open secondary grilles for one cycle."
+        },
+        {
+          "condition": "Cold vault drip",
+          "weight": 4,
+          "civicNote": "Storehouse clerks elevate crates above floor stones."
+        },
+        {
+          "condition": "Sooted mist eddies",
+          "weight": 3,
+          "civicNote": "Lampwrights trim wicks to reduce soot rebound."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Blackwater reflux",
+          "weight": 2,
+          "civicNote": "Drain wardens suspend underpass transit until purge."
+        },
+        {
+          "condition": "Depth-bell condensation storm",
+          "weight": 2,
+          "civicNote": "Signal bells reroute foot traffic through upper ramps."
+        }
+      ],
+      "windBands": [
+        "Near still",
+        "Narrow draft",
+        "Sudden tunnel push"
+      ],
+      "precipitationBands": [
+        "Seep drip",
+        "Misting runoff",
+        "Condensed sheetfall"
+      ],
+      "visibilityBands": [
+        "Short clear",
+        "Low haze",
+        "Very low lantern range"
+      ],
+      "infrastructureNotes": [
+        "Drain wardens report active seep channels.",
+        "Lamp guild maintains reduced-visibility protocol."
+      ]
     }
   ]
 }

@@ -21,6 +21,42 @@ export type AlmanacDate = {
   minute: number;
 };
 
+export type WeatherConditionSet = {
+  condition: string;
+  weight: number;
+  civicNote: string;
+};
+
+export type WeatherMonthlyTendency = {
+  monthIndex: number;
+  temperatureBand: string;
+  conditionBias: Record<string, number | undefined>;
+};
+
+export type WeatherProfile = {
+  regionId: string;
+  regionName: string;
+  seedOffset: number;
+  monthlyTendencies: WeatherMonthlyTendency[];
+  commonConditions: WeatherConditionSet[];
+  uncommonConditions: WeatherConditionSet[];
+  rareConditions: WeatherConditionSet[];
+  windBands: string[];
+  precipitationBands: string[];
+  visibilityBands: string[];
+  infrastructureNotes: string[];
+};
+
+export type WeatherResult = {
+  regionName: string;
+  temperatureBand: string;
+  condition: string;
+  wind: string;
+  precipitation: string;
+  visibility: string;
+  civicNote: string;
+};
+
 export type AlmanacData = {
   calendar: {
     yearLengthDays: number;
@@ -32,4 +68,5 @@ export type AlmanacData = {
   currentDate: AlmanacDate;
   events: FixedEvent[];
   regions: Region[];
+  weatherProfiles: WeatherProfile[];
 };
