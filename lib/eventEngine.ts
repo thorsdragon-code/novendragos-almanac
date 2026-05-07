@@ -1,4 +1,4 @@
-import { almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
 import type { AlmanacDate, AlmanacEvent, EventRecurrence } from "@/types/almanac";
 
@@ -74,22 +74,6 @@ function isVisible(event: AlmanacEvent, gmEnabled: boolean): boolean {
   return true;
 }
 
-function dateFromEpoch(epoch: number): AlmanacDate {
-  const yearLength = almanacData.calendar.yearLengthDays;
-  const year = Math.floor(epoch / yearLength);
-  let dayInYear = ((epoch % yearLength) + yearLength) % yearLength;
-
-  let monthIndex = 0;
-  while (monthIndex < almanacData.calendar.months.length) {
-    const days = almanacData.calendar.months[monthIndex].days;
-    if (dayInYear < days) break;
-    dayInYear -= days;
-    monthIndex += 1;
-  }
-
-  return { year, monthIndex, day: dayInYear + 1, epoch, hour: 0, minute: 0 };
-}
-
 export function recurrenceLabelForEvent(event: AlmanacEvent): string | null {
   switch (event.recurrence.kind) {
     case "date-range":
@@ -112,13 +96,16 @@ export function getEventsForDate(date: AlmanacDate, gmEnabled: boolean): Almanac
 export function getUpcomingEvents(startDate: AlmanacDate, numberOfDays: number, gmEnabled: boolean): UpcomingEventEntry[] {
   const results: UpcomingEventEntry[] = [];
 
+  let currentDate: AlmanacDate = { ...startDate };
+
   for (let offset = 0; offset < numberOfDays; offset += 1) {
-    const currentDate = dateFromEpoch(startDate.epoch + offset);
     const dayEvents = getEventsForDate(currentDate, gmEnabled);
 
     for (const event of dayEvents) {
       results.push({ date: currentDate, event });
     }
+
+    currentDate = advanceOneDay(currentDate);
   }
 
   return results;
@@ -131,16 +118,16 @@ export function getFixedEvents(monthIndex: number, day: number, year: number, gm
 export function getUpcomingCanonEvents(limit = 12, date = almanacData.currentDate, gmEnabled = false): AlmanacEvent[] {
   const results: AlmanacEvent[] = [];
   const yearLength = almanacData.calendar.yearLengthDays;
+  let currentDate: AlmanacDate = { ...date };
 
   for (let offset = 0; offset < yearLength && results.length < limit; offset += 1) {
-    const absoluteEpoch = date.epoch + offset;
-    const derivedDate = dateFromEpoch(absoluteEpoch);
-
-    const dayEvents = getFixedEvents(derivedDate.monthIndex, derivedDate.day, derivedDate.year, gmEnabled);
+    const dayEvents = getFixedEvents(currentDate.monthIndex, currentDate.day, currentDate.year, gmEnabled);
     for (const event of dayEvents) {
       if (!results.some((existing) => existing.id === event.id)) results.push(event);
       if (results.length >= limit) break;
     }
+
+    currentDate = advanceOneDay(currentDate);
   }
 
   return results;
