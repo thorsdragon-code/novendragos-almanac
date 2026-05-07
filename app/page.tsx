@@ -99,7 +99,7 @@ export default function HomePage() {
         </section>
 
         <section className="secondary-grid">
-          <EventPanel events={todaysEvents} />
+          <EventPanel events={todaysEvents} gmEnabled={gmEnabled} />
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
         </section>
 

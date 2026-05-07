@@ -158,40 +158,273 @@
   },
   "events": [
     {
+      "id": "new-years-day",
       "name": "New Year's Day",
-      "type": "fixed",
-      "monthIndex": 0,
-      "day": 1,
-      "visibility": "public"
+      "decision": "Keep",
+      "primaryCategory": "Civic",
+      "secondaryCategories": [],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date",
+        "monthIndex": 0,
+        "day": 1
+      },
+      "tableEffects": [
+        "Markets",
+        "public mood",
+        "temple activity"
+      ],
+      "almanacNote": "Public offices open by witness bell. Market magistrates receive oath renewals until dusk. Household lamps are inspected in the upper wards.",
+      "status": "canon"
     },
     {
+      "id": "dedication-day",
       "name": "Dedication Day",
-      "type": "fixed",
-      "monthIndex": 0,
-      "day": 32,
-      "visibility": "public"
+      "decision": "Keep",
+      "primaryCategory": "Civic",
+      "secondaryCategories": [
+        "Religious"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date",
+        "monthIndex": 0,
+        "day": 32
+      },
+      "tableEffects": [
+        "Temple activity",
+        "Brotherhood presence"
+      ],
+      "almanacNote": "Temples and civic halls mark renewed service beneath Midasaura’s order. Brotherhood patrols stand visible at bridge crossings and court approaches.",
+      "status": "canon"
     },
     {
-      "name": "All's Holy Jubilee",
-      "type": "fixed",
-      "monthIndex": 8,
-      "day": 17,
-      "visibility": "public"
+      "id": "feast-of-indarra",
+      "name": "Feast of Indarra",
+      "decision": "Keep",
+      "primaryCategory": "Religious",
+      "secondaryCategories": [],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date-pending",
+        "note": "exact date pending"
+      },
+      "tableEffects": [
+        "Temple activity",
+        "markets",
+        "rumors"
+      ],
+      "almanacNote": "River shrines receive first offerings before market bell. Bakers and grain factors extend public stalls through the second watch.",
+      "status": "pending-canon"
     },
     {
+      "id": "high-sun-mark",
+      "name": "High Sun Mark",
+      "formerName": "Midsummer",
+      "decision": "Revise name to High Sun Mark",
+      "primaryCategory": "Celestial",
+      "secondaryCategories": [
+        "Regional"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date-pending",
+        "note": "exact date pending"
+      },
+      "tableEffects": [
+        "Weather",
+        "travel",
+        "skyship traffic"
+      ],
+      "almanacNote": "Travelers are advised to carry shade cloth and inspect air-dragocite fittings before ascent roads or skyship departure.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "abundance-day",
+      "name": "Abundance Day",
+      "decision": "Keep",
+      "primaryCategory": "Agricultural",
+      "secondaryCategories": [
+        "Market"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "seasonal-range-pending",
+        "note": "exact range pending"
+      },
+      "tableEffects": [
+        "Markets",
+        "public mood",
+        "travel"
+      ],
+      "almanacNote": "Market scales are witnessed at first bell as harvest wagons enter the civic squares. Grain assessors post fair-rate boards through the afternoon watch.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "jubilee-of-the-holy-orders",
+      "name": "Jubilee of the Holy Orders",
+      "formerName": "All’s Holy Jubilee",
+      "decision": "Rename to Jubilee of the Holy Orders",
+      "primaryCategory": "Religious",
+      "secondaryCategories": [
+        "Civic"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date",
+        "monthIndex": 8,
+        "day": 17
+      },
+      "tableEffects": [
+        "Temple activity",
+        "Brotherhood presence"
+      ],
+      "almanacNote": "Temple orders process by district charter while civic clerks witness renewed vows. Brotherhood escorts hold orderly lanes near courts and shrine roads.",
+      "status": "canon"
+    },
+    {
+      "id": "restoration-of-balance",
+      "name": "Restoration of Balance",
+      "formerName": "Balance Restoration",
+      "decision": "Rename to Restoration of Balance",
+      "primaryCategory": "Religious",
+      "secondaryCategories": [
+        "Civic"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "week-based-pending",
+        "note": "exact rule pending"
+      },
+      "tableEffects": [
+        "Temple activity",
+        "public mood",
+        "rumors"
+      ],
+      "almanacNote": "Temple courts receive petitions of reconciliation. Public rumor often turns toward old debts, broken oaths, and unsettled household matters.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "lifeblood-games",
+      "name": "Lifeblood Games",
+      "decision": "Keep",
+      "primaryCategory": "Military",
+      "secondaryCategories": [
+        "Civic"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "seasonal-range-pending",
+        "note": "exact range pending"
+      },
+      "tableEffects": [
+        "Markets",
+        "Brotherhood presence",
+        "adventure hooks"
+      ],
+      "almanacNote": "Training courts open early for witnessed contests under civic marshal review. Supply merchants and armor factors extend licensed stalls along parade lanes.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "moonlight-festival",
+      "name": "Moonlight Festival",
+      "decision": "Keep",
+      "primaryCategory": "Celestial",
+      "secondaryCategories": [
+        "Religious"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "moon-based-pending",
+        "note": "exact moon condition pending"
+      },
+      "tableEffects": [
+        "Temple activity",
+        "weather",
+        "rumors"
+      ],
+      "almanacNote": "Moonward observances begin at dusk as temple bells mark the upper watch. Harbor talk often turns to omens, currents, and night-road fortunes.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "firstfruit",
       "name": "Firstfruit",
-      "type": "fixed",
-      "monthIndex": 5,
-      "day": 33,
-      "visibility": "public"
+      "decision": "Keep",
+      "primaryCategory": "Agricultural",
+      "secondaryCategories": [
+        "Religious"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date",
+        "monthIndex": 5,
+        "day": 33
+      },
+      "tableEffects": [
+        "Markets",
+        "temple activity"
+      ],
+      "almanacNote": "First wagons of produce are tithed at shrine gates before entering open market. Temple stewards and weigh-clerks keep concurrent ledgers until late bell.",
+      "status": "canon"
     },
     {
+      "id": "the-closing",
+      "name": "The Closing",
+      "decision": "Keep",
+      "primaryCategory": "Civic",
+      "secondaryCategories": [
+        "Religious"
+      ],
+      "visibility": "public",
+      "gmEvent": false,
+      "recurrence": {
+        "kind": "fixed-date-pending",
+        "note": "exact date pending"
+      },
+      "tableEffects": [
+        "Markets",
+        "travel",
+        "public mood"
+      ],
+      "almanacNote": "Civic offices post end-cycle notices while temple readers mark final petitions of the term. Carters and ferries publish reduced routes through evening watch.",
+      "status": "pending-canon"
+    },
+    {
+      "id": "platinus-flicker",
       "name": "Platinus Flicker",
-      "type": "fixed",
-      "year": 7551,
-      "monthIndex": 1,
-      "day": 11,
-      "visibility": "gm"
+      "decision": "Keep",
+      "primaryCategory": "Crisis / Adventure",
+      "secondaryCategories": [
+        "GM Event"
+      ],
+      "visibility": "conditional",
+      "gmEvent": true,
+      "recurrence": {
+        "kind": "date-specific",
+        "year": 7551,
+        "monthIndex": 1,
+        "day": 11
+      },
+      "tableEffects": [
+        "Wardenship operations",
+        "rumors",
+        "adventure hooks",
+        "Brotherhood presence"
+      ],
+      "almanacNote": "Public reports describe only a civic irregularity.",
+      "gmNote": "The city’s dragocite works fail for three heartbeats under impossible moon alignment.",
+      "triggered": false,
+      "status": "canon"
     }
   ],
   "complexEventsPendingReview": [

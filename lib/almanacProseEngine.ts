@@ -1,13 +1,13 @@
 import { getMonthName } from "@/lib/calendarEngine";
 import { getMoonPhasesForDate, type MoonPhase } from "@/lib/moonEngine";
-import type { AlmanacDate, FixedEvent, Moon, Region, WeatherResult } from "@/types/almanac";
+import type { AlmanacDate, AlmanacEvent, Moon, Region, WeatherResult } from "@/types/almanac";
 
 type GenerateDailyAlmanacEntryInput = {
   date: AlmanacDate;
   region: Region;
   moons: Moon[];
   weather: WeatherResult;
-  events: FixedEvent[];
+  events: AlmanacEvent[];
   gmEnabled: boolean;
 };
 
@@ -130,11 +130,17 @@ export function generateDailyAlmanacEntry({ date, region, moons, weather, events
     pick(seedBase + 79, marketWarnings)
   ].filter(Boolean);
 
-  const publicEvents = events.filter((event) => event.visibility === "public");
-  const gmEvents = events.filter((event) => event.visibility === "gm");
+  const publicEvents = events.filter((event) => !event.gmEvent && event.visibility === "public");
+  const gmEvents = gmEnabled ? events.filter((event) => event.gmEvent) : [];
   const eventNotes: string[] = [];
-  if (publicEvents.length > 0) eventNotes.push(`Public notice: ${publicEvents.map((event) => event.name).join(", ")}.`);
-  if (gmEnabled && gmEvents.length > 0) eventNotes.push(`Restricted ledger: ${gmEvents.map((event) => event.name).join(", ")}.`);
+  if (publicEvents.length > 0) {
+    eventNotes.push(`Public notice: ${publicEvents.map((event) => event.name).join(", ")}.`);
+    eventNotes.push(...publicEvents.map((event) => event.almanacNote));
+  }
+  if (gmEvents.length > 0) {
+    eventNotes.push(`Restricted ledger: ${gmEvents.map((event) => event.name).join(", ")}.`);
+    eventNotes.push(...gmEvents.map((event) => event.gmNote).filter(Boolean) as string[]);
+  }
 
   const paragraphThree = [
     pick(seedBase + 101, kendronTravelNotes),

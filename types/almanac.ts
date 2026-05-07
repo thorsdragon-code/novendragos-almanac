@@ -12,14 +12,42 @@ export type Moon = {
 };
 
 export type Era = { index: number; name: string; startDate: { epoch: number } };
-export type EventVisibility = "public" | "gm";
-export type FixedEvent = {
+
+export type EventVisibility = "public" | "private" | "conditional" | "rumor";
+export type EventCategory =
+  | "Civic"
+  | "Religious"
+  | "Agricultural"
+  | "Celestial"
+  | "Military"
+  | "Market"
+  | "Regional"
+  | "GM Event"
+  | "Crisis / Adventure";
+
+export type EventRecurrence =
+  | { kind: "fixed-date"; monthIndex: number; day: number }
+  | { kind: "fixed-date-pending"; note: string }
+  | { kind: "seasonal-range-pending"; note: string }
+  | { kind: "week-based-pending"; note: string }
+  | { kind: "moon-based-pending"; note: string }
+  | { kind: "date-specific"; year: number; monthIndex: number; day: number };
+
+export type AlmanacEvent = {
+  id: string;
   name: string;
-  type: "fixed";
-  monthIndex: number;
-  day: number;
+  formerName?: string;
+  decision: string;
+  primaryCategory: EventCategory;
+  secondaryCategories: EventCategory[];
   visibility: EventVisibility;
-  year?: number;
+  gmEvent: boolean;
+  recurrence: EventRecurrence;
+  tableEffects: string[];
+  almanacNote: string;
+  gmNote?: string;
+  triggered?: boolean;
+  status: "canon" | "pending-canon";
 };
 
 export type Region = {
@@ -96,7 +124,7 @@ export type AlmanacData = {
   moons: Moon[];
   eras: Era[];
   currentDate: AlmanacDate;
-  events: FixedEvent[];
+  events: AlmanacEvent[];
   regions: Region[];
   weatherProfiles: WeatherProfile[];
 };
