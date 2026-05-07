@@ -1,23 +1,10 @@
-import { getMonthName } from "@/lib/calendarEngine";
+import { recurrenceLabelForEvent } from "@/lib/eventEngine";
 import type { AlmanacEvent } from "@/types/almanac";
 
 type Props = {
   events: AlmanacEvent[];
   gmEnabled: boolean;
 };
-
-function recurrenceLabel(event: AlmanacEvent): string | null {
-  switch (event.recurrence.kind) {
-    case "date-range":
-      return `${getMonthName(event.recurrence.start.monthIndex)} ${event.recurrence.start.day}–${getMonthName(event.recurrence.end.monthIndex)} ${event.recurrence.end.day}`;
-    case "moon-based":
-      return "Moon-based observance";
-    case "week-based":
-      return `${event.recurrence.ordinal === 3 ? "Third" : `${event.recurrence.ordinal}th`} ${event.recurrence.weekday} of ${getMonthName(event.recurrence.monthIndex)}`;
-    default:
-      return null;
-  }
-}
 
 export function EventPanel({ events, gmEnabled }: Props) {
   return (
@@ -34,7 +21,7 @@ export function EventPanel({ events, gmEnabled }: Props) {
                 <span className="event-badge">{event.primaryCategory}</span>
               </div>
               {event.secondaryCategories.length > 0 ? <p className="event-secondary">Secondary: {event.secondaryCategories.join(", ")}</p> : null}
-              {recurrenceLabel(event) ? <p className="event-secondary">{recurrenceLabel(event)}</p> : null}
+              {recurrenceLabelForEvent(event) ? <p className="event-secondary">{recurrenceLabelForEvent(event)}</p> : null}
               {gmEnabled ? <p className="event-visibility">Visibility: {event.visibility}</p> : null}
               <div className="event-effects">{event.tableEffects.map((effect) => <span key={`${event.id}-${effect}`} className="event-effect-tag">{effect}</span>)}</div>
               <p className="event-note">{event.almanacNote}</p>
