@@ -19,13 +19,15 @@ type Props = {
   newsItems: NewsItem[];
   upcomingEvents: UpcomingEventRecord[];
   gmEnabled: boolean;
+  viewMode: "gm" | "player";
 };
 
 export function ExportPanel(props: Props) {
-  const [mode, setMode] = useState<"public" | "gm">("public");
+  const [mode, setMode] = useState<"public" | "gm">(props.viewMode === "player" ? "public" : "public");
   const [status, setStatus] = useState("");
 
-  const exportInput = useMemo(() => ({ ...props, mode }), [props, mode]);
+  const effectiveMode = props.viewMode === "player" ? "public" : mode;
+  const exportInput = useMemo(() => ({ ...props, mode: effectiveMode }), [props, effectiveMode]);
   const fullDayRecord = useMemo(() => formatFullDayRecordMarkdown(exportInput), [exportInput]);
 
   async function copy(text: string, ok: string) {
@@ -55,11 +57,12 @@ export function ExportPanel(props: Props) {
       <div className="export-header">
         <h2>Export / Share Tools</h2>
         <div className="export-mode-controls" role="group" aria-label="Export mode">
-          <button className={mode === "public" ? "is-active" : ""} onClick={() => setMode("public")}>Public Export</button>
-          <button className={mode === "gm" ? "is-active" : ""} onClick={() => setMode("gm")}>GM Export</button>
+          <button className={effectiveMode === "public" ? "is-active" : ""} onClick={() => setMode("public")}>Public Export</button>
+          {props.viewMode === "gm" ? <button className={effectiveMode === "gm" ? "is-active" : ""} onClick={() => setMode("gm")}>GM Export</button> : null}
         </div>
       </div>
-      {mode === "gm" && !props.gmEnabled ? <p className="export-note">Enable GM Events to include GM-only material.</p> : null}
+      {effectiveMode === "gm" && !props.gmEnabled ? <p className="export-note">Enable GM Events to include GM-only material.</p> : null}
+      {props.viewMode === "player" ? <p className="export-note">Player View only allows public-safe exports.</p> : null}
 
       <div className="export-actions">
         <button onClick={() => copy(formatCivicDispatchMarkdown(exportInput), "Copied Civic Dispatch.")}>Copy Civic Dispatch</button>
