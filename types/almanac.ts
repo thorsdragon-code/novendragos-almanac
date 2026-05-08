@@ -50,6 +50,28 @@ export type AlmanacEvent = {
   status: "canon" | "pending-canon";
 };
 
+
+export type EventImpactPhase = "buildup-3" | "buildup-2" | "buildup-1" | "active" | "winddown-1" | "winddown-2" | "winddown-3" | "none";
+export type EventImpactIntensity = "low" | "moderate" | "high" | "full";
+
+export type EventImpactResult = {
+  phase: EventImpactPhase;
+  daysFromEvent: number | null;
+  eventName: string | null;
+  intensity: EventImpactIntensity;
+  marketImpact: string | null;
+  publicMoodImpact: string | null;
+  templeImpact: string | null;
+  brotherhoodImpact: string | null;
+  wardenshipImpact: string | null;
+  travelImpact: string | null;
+  skyshipImpact: string | null;
+  rumorImpact: string | null;
+  weatherImpact: string | null;
+  adventureHookImpact: string | null;
+  combinedAdvisory: string;
+  tags: string[];
+};
 export type Region = {
   id: string;
   name: string;

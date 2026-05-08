@@ -16,6 +16,7 @@ import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type UpcomingRangeKey } from "@/lib/campaignState";
 import { getEventsForDate } from "@/lib/eventEngine";
+import { getEventImpactsForDate } from "@/lib/eventImpactEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
 import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
@@ -68,6 +69,21 @@ export default function HomePage() {
     () => almanacData.regions.find((region) => region.id === selectedRegionId) ?? almanacData.regions[0],
     [selectedRegionId]
   );
+
+
+
+  const eventImpact = useMemo(() =>
+    getEventImpactsForDate({
+      date,
+      events: almanacData.events,
+      weather,
+      region: selectedRegion,
+      gmEnabled
+    }),
+    [date, weather, selectedRegion, gmEnabled]
+  );
+
+  const civicImpactLine = eventImpact.phase === "active" ? eventImpact.combinedAdvisory : null;
 
   const gmEvents = useMemo(
     () => almanacData.events.filter((event) => event.gmEvent || event.visibility === "conditional"),
@@ -130,19 +146,19 @@ export default function HomePage() {
               <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
             </div>
             <div className="festival-area">
-              <EventPanel events={todaysEvents} gmEnabled={gmEnabled} />
+              <EventPanel events={todaysEvents} gmEnabled={gmEnabled} eventImpact={eventImpact} />
             </div>
           </div>
         </section>
 
         <section className="conditions-dispatch-grid">
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
-          <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} />
+          <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} civicImpactLine={civicImpactLine} />
         </section>
 
         <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
 
-        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} />
+        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} />
         {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
 
         <section className="forecast-section">

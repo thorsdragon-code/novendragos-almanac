@@ -737,3 +737,21 @@ input[type="number"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+.impact-advisory {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent, #5a6b7a);
+  background: rgba(90, 107, 122, 0.08);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.civic-dispatch-impact {
+  margin-top: 1rem;
+}
+
+.session-impact-block {
+  margin-top: 0.75rem;
+}
