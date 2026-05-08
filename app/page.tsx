@@ -16,6 +16,8 @@ import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { TimeControls } from "@/components/TimeControls";
+import { TransitLegendPanel } from "@/components/TransitLegendPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type NewsDensity, type UpcomingRangeKey, type ViewMode } from "@/lib/campaignState";
 import { getEventsForDate, getUpcomingEvents } from "@/lib/eventEngine";
@@ -192,6 +194,7 @@ export default function HomePage() {
 
           <RegionPanel regions={almanacData.regions} selectedRegionId={selectedRegionId} onChange={setSelectedRegionId} />
           <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
+          <TimeControls date={date} onSetDate={setDate} />
         </div>
 
         <section className="status-register-block panel">
@@ -217,6 +220,8 @@ export default function HomePage() {
         <NewsPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} eventImpact={eventImpact} gmEnabled={effectiveGmEnabled} triggeredEventIds={triggeredEventIds} density={newsDensity} onDensityChange={setNewsDensity} items={newsItems} viewMode={viewMode} />
 
         <UpcomingEventsPanel date={date} gmEnabled={effectiveGmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} upcomingEvents={upcomingEvents} />
+
+        <TransitLegendPanel />
 
         <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={effectiveGmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} newsItems={newsItems} newsDensity={newsDensity} viewMode={viewMode} />
         {viewMode === "gm" && effectiveGmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}

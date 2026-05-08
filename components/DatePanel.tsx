@@ -1,3 +1,4 @@
+import { formatTime, getTimeOfDayLabel } from "@/lib/timeEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
 type Props = {
@@ -14,7 +15,7 @@ export function DatePanel({ date, monthName, weekday, dayOfYear }: Props) {
       <p><strong>{weekday}</strong></p>
       <p>Year {date.year}, {monthName} {date.day}</p>
       <p>Day of Year: {dayOfYear} / 368</p>
-      <p>Time: {String(date.hour).padStart(2, "0")}:{String(date.minute).padStart(2, "0")}</p>
+      <p>Time: {formatTime(date)} ({getTimeOfDayLabel(date)})</p>
     </section>
   );
 }
