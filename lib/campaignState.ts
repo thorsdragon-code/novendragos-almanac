@@ -4,6 +4,7 @@ import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
 
 export const CAMPAIGN_STATE_KEY = "novendragos.campaignState.v1";
 export type UpcomingRangeKey = "30" | "60" | "month";
+export type NewsDensity = "brief" | "standard" | "full";
 
 export type CampaignState = {
   date: AlmanacDate;
@@ -12,6 +13,7 @@ export type CampaignState = {
   sessionBriefMode?: SessionBriefMode;
   upcomingRangeKey?: UpcomingRangeKey;
   triggeredEventIds: string[];
+  newsDensity?: NewsDensity;
 };
 
 function isValidDate(value: unknown): value is AlmanacDate {
@@ -27,7 +29,8 @@ export function defaultCampaignState(): CampaignState {
     gmEnabled: false,
     sessionBriefMode: "compact",
     upcomingRangeKey: "30",
-    triggeredEventIds: []
+    triggeredEventIds: [],
+    newsDensity: "standard"
   };
 }
 
@@ -45,7 +48,8 @@ export function loadCampaignState(): CampaignState | null {
       gmEnabled: typeof parsed.gmEnabled === "boolean" ? parsed.gmEnabled : false,
       sessionBriefMode: parsed.sessionBriefMode === "full" ? "full" : "compact",
       upcomingRangeKey: parsed.upcomingRangeKey === "60" || parsed.upcomingRangeKey === "month" ? parsed.upcomingRangeKey : "30",
-      triggeredEventIds: Array.isArray(parsed.triggeredEventIds) ? parsed.triggeredEventIds.filter((id) => typeof id === "string") : []
+      triggeredEventIds: Array.isArray(parsed.triggeredEventIds) ? parsed.triggeredEventIds.filter((id) => typeof id === "string") : [],
+      newsDensity: parsed.newsDensity === "brief" || parsed.newsDensity === "full" ? parsed.newsDensity : "standard"
     };
   } catch {
     return null;

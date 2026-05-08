@@ -10,15 +10,17 @@ import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
 import { SessionBriefPanel } from "@/components/SessionBriefPanel";
+import { NewsPanel } from "@/components/NewsPanel";
 import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
-import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type UpcomingRangeKey } from "@/lib/campaignState";
+import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type NewsDensity, type UpcomingRangeKey } from "@/lib/campaignState";
 import { getEventsForDate } from "@/lib/eventEngine";
 import { getEventImpactsForDate } from "@/lib/eventImpactEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
+import type { NewsItem } from "@/lib/newsEngine";
 import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
@@ -32,6 +34,8 @@ export default function HomePage() {
   const [sessionBriefMode, setSessionBriefMode] = useState<SessionBriefMode>(defaults.sessionBriefMode ?? "compact");
   const [upcomingRangeKey, setUpcomingRangeKey] = useState<UpcomingRangeKey>(defaults.upcomingRangeKey ?? "30");
   const [triggeredEventIds, setTriggeredEventIds] = useState<string[]>([]);
+  const [newsDensity, setNewsDensity] = useState<NewsDensity>(defaults.newsDensity ?? "standard");
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
   const [storageMessage, setStorageMessage] = useState("Using default campaign date.");
 
   useEffect(() => {
@@ -43,13 +47,14 @@ export default function HomePage() {
     setSessionBriefMode(saved.sessionBriefMode ?? "compact");
     setUpcomingRangeKey(saved.upcomingRangeKey ?? "30");
     setTriggeredEventIds(saved.triggeredEventIds);
+    setNewsDensity(saved.newsDensity ?? "standard");
     setStorageMessage("Local state restored.");
   }, []);
 
   useEffect(() => {
-    saveCampaignState({ date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds });
+    saveCampaignState({ date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds, newsDensity });
     setStorageMessage("Campaign state saved locally.");
-  }, [date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds]);
+  }, [date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds, newsDensity]);
 
   const monthName = getMonthName(date.monthIndex);
   const weekday = getWeekday(date.epoch);
@@ -109,6 +114,7 @@ export default function HomePage() {
     setSessionBriefMode("compact");
     setUpcomingRangeKey("30");
     setTriggeredEventIds([]);
+    setNewsDensity("standard");
     setStorageMessage("Using default campaign date.");
   }
 
@@ -156,9 +162,12 @@ export default function HomePage() {
           <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} civicImpactLine={civicImpactLine} />
         </section>
 
+
+        <NewsPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} eventImpact={eventImpact} gmEnabled={gmEnabled} triggeredEventIds={triggeredEventIds} density={newsDensity} onDensityChange={setNewsDensity} onNewsGenerated={setNewsItems} />
+
         <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
 
-        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} />
+        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} newsItems={newsItems} newsDensity={newsDensity} />
         {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
 
         <section className="forecast-section">
