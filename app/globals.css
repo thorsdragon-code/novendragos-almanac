@@ -19,6 +19,12 @@
 
 * { box-sizing: border-box; }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -34,9 +40,12 @@ main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 1.4rem;
+  min-width: 0;
 }
 
 .app-shell {
+  max-width: 100%;
+  min-width: 0;
   border: 1px solid var(--panel-border);
   border-radius: 18px;
   background: linear-gradient(180deg, #1a2142a3, #12172ea8);
@@ -184,9 +193,12 @@ select {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
+  min-width: 0;
 }
 
 .panel {
+  max-width: 100%;
+  min-width: 0;
   background: linear-gradient(180deg, #dce2edee 0%, #cfd6e5e8 7%, #1b2444f2 8%, #151d38f2 100%);
   border: 1px solid var(--panel-border);
   border-radius: 14px;
@@ -333,11 +345,19 @@ input[type="number"] {
   color: #ffd0d0;
 }
 
-.forecast-panel { margin-top: 1rem; }
-.forecast-wrap { overflow-x: auto; }
+.forecast-panel { margin-top: 1rem; max-width: 100%; min-width: 0; }
+.forecast-wrap {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
 
 .forecast-table {
-  width: 100%;
+  width: max-content;
+  max-width: 100%;
   border-collapse: collapse;
   min-width: 880px;
   background: linear-gradient(180deg, #1f2748a8, #131a34a8);
@@ -351,6 +371,7 @@ input[type="number"] {
   text-align: left;
   vertical-align: top;
   font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
 .forecast-table th {
@@ -412,6 +433,84 @@ input[type="number"] {
 
 .weather-forecast-panel .forecast-table {
   min-width: 720px;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 0.7rem;
+  }
+
+  .app-shell {
+    padding: 0.75rem;
+  }
+
+  .forecast-section,
+  .forecast-panel,
+  .panel,
+  .forecast-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .forecast-wrap {
+    overflow-x: visible;
+  }
+
+  .forecast-panel .forecast-table {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .forecast-panel .forecast-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .forecast-panel .forecast-table tbody,
+  .forecast-panel .forecast-table tr,
+  .forecast-panel .forecast-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .forecast-panel .forecast-table tr {
+    border: 1px solid #3b476d;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1f2748d9, #131a34d9);
+    margin: 0 0 0.7rem;
+    padding: 0.55rem;
+  }
+
+  .forecast-panel .forecast-table td {
+    border: 0;
+    border-bottom: 1px dashed #3f4f76;
+    padding: 0.36rem 0;
+    font-size: 0.9rem;
+  }
+
+  .forecast-panel .forecast-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .forecast-panel .forecast-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: #d6e7ff;
+  }
+
+  .weather-forecast-panel .forecast-table td.weather-region-column {
+    display: none;
+  }
 }
 
 @media (min-width: 900px) {
