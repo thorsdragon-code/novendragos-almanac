@@ -10,9 +10,10 @@ type Props = {
   rangeKey: UpcomingRangeKey;
   onRangeChange: (key: UpcomingRangeKey) => void;
   triggeredEventIds: string[];
+  upcomingEvents?: { date: AlmanacDate; event: import("@/types/almanac").AlmanacEvent }[];
 };
 
-export function UpcomingEventsPanel({ date, gmEnabled, rangeKey, onRangeChange, triggeredEventIds }: Props) {
+export function UpcomingEventsPanel({ date, gmEnabled, rangeKey, onRangeChange, triggeredEventIds, upcomingEvents }: Props) {
   const numberOfDays = useMemo(() => {
     if (rangeKey === "30") return 30;
     if (rangeKey === "60") return 60;
@@ -20,8 +21,8 @@ export function UpcomingEventsPanel({ date, gmEnabled, rangeKey, onRangeChange, 
   }, [date.day, rangeKey]);
 
   const upcoming = useMemo(
-    () => getUpcomingEvents(date, numberOfDays, gmEnabled, triggeredEventIds),
-    [date, numberOfDays, gmEnabled, triggeredEventIds]
+    () => upcomingEvents ?? getUpcomingEvents(date, numberOfDays, gmEnabled, triggeredEventIds),
+    [date, numberOfDays, gmEnabled, triggeredEventIds, upcomingEvents]
   );
 
   return (
