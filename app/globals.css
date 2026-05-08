@@ -819,3 +819,27 @@ input[type="number"] {
 .export-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; }
 .export-status { margin: 0.6rem 0 0; font-size: 0.86rem; color: #c2d8f6; }
 .export-note { margin: 0 0 0.7rem; font-size: 0.86rem; color: #c9d8ee; }
+
+.view-mode-switch {
+  display: inline-flex;
+  border: 1px solid #6d83b6;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.view-mode-switch button {
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid #6d83b6;
+  background: linear-gradient(180deg, #334d72, #253955);
+}
+
+.view-mode-switch button:last-child { border-right: 0; }
+.view-mode-switch button.is-active { background: linear-gradient(180deg, #5b7ca8, #3d5e87); }
+.view-mode-player { box-shadow: inset 0 0 0 1px #a5bddf66; }
+.view-mode-gm { box-shadow: inset 0 0 0 1px #7aa4d966; }
+
+@media (max-width: 620px) {
+  .view-mode-switch { margin-left: 0; }
+}

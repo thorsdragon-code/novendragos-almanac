@@ -5,11 +5,13 @@ import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
 export const CAMPAIGN_STATE_KEY = "novendragos.campaignState.v1";
 export type UpcomingRangeKey = "30" | "60" | "month";
 export type NewsDensity = "brief" | "standard" | "full";
+export type ViewMode = "gm" | "player";
 
 export type CampaignState = {
   date: AlmanacDate;
   selectedRegionId: string;
   gmEnabled: boolean;
+  viewMode: ViewMode;
   sessionBriefMode?: SessionBriefMode;
   upcomingRangeKey?: UpcomingRangeKey;
   triggeredEventIds: string[];
@@ -27,6 +29,7 @@ export function defaultCampaignState(): CampaignState {
     date: { ...almanacData.currentDate },
     selectedRegionId: almanacData.regions.find((r) => r.id === "platinus")?.id ?? almanacData.regions[0]?.id ?? "",
     gmEnabled: false,
+    viewMode: "gm",
     sessionBriefMode: "compact",
     upcomingRangeKey: "30",
     triggeredEventIds: [],
@@ -46,6 +49,7 @@ export function loadCampaignState(): CampaignState | null {
       date: parsed.date,
       selectedRegionId: typeof parsed.selectedRegionId === "string" ? parsed.selectedRegionId : defaultCampaignState().selectedRegionId,
       gmEnabled: typeof parsed.gmEnabled === "boolean" ? parsed.gmEnabled : false,
+      viewMode: parsed.viewMode === "player" ? "player" : "gm",
       sessionBriefMode: parsed.sessionBriefMode === "full" ? "full" : "compact",
       upcomingRangeKey: parsed.upcomingRangeKey === "60" || parsed.upcomingRangeKey === "month" ? parsed.upcomingRangeKey : "30",
       triggeredEventIds: Array.isArray(parsed.triggeredEventIds) ? parsed.triggeredEventIds.filter((id) => typeof id === "string") : [],

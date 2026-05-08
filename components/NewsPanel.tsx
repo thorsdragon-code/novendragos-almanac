@@ -18,6 +18,7 @@ type Props = {
   density: NewsDensity;
   onDensityChange: (density: NewsDensity) => void;
   items?: NewsItem[];
+  viewMode: "gm" | "player";
 };
 
 const DENSITY_TARGET: Record<NewsDensity, number> = { brief: 3, standard: 5, full: 8 };

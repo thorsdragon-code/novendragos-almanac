@@ -18,6 +18,7 @@ type Props = {
   eventImpact: EventImpactResult;
   newsItems: NewsItem[];
   newsDensity: "brief" | "standard" | "full";
+  viewMode: "gm" | "player";
 };
 
 export function SessionBriefPanel(props: Props) {
