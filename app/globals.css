@@ -843,3 +843,11 @@ input[type="number"] {
 @media (max-width: 620px) {
   .view-mode-switch { margin-left: 0; }
 }
+
+.install-note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: #c3d3ef;
+  letter-spacing: 0.01em;
+  text-align: right;
+}
