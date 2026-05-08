@@ -15,6 +15,7 @@ import { NewsPanel } from "@/components/NewsPanel";
 import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type NewsDensity, type UpcomingRangeKey, type ViewMode } from "@/lib/campaignState";
 import { getEventsForDate, getUpcomingEvents } from "@/lib/eventEngine";
@@ -154,6 +155,7 @@ export default function HomePage() {
   return (
     <main>
       <div className="app-shell">
+        <ServiceWorkerRegister />
         <header className="header">
           <div className="header-emblem" aria-hidden="true">
             <div className="seal-ring">
@@ -219,6 +221,8 @@ export default function HomePage() {
         <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={effectiveGmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} newsItems={newsItems} newsDensity={newsDensity} viewMode={viewMode} />
         {viewMode === "gm" && effectiveGmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
         <ExportPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} sessionBriefMode={sessionBriefMode} newsItems={newsItems} upcomingEvents={upcomingEvents} gmEnabled={effectiveGmEnabled} viewMode={viewMode} />
+
+        <p className="install-note">Installable app support enabled. Use your browser’s install option to add the Almanac to your device.</p>
 
         <section className="forecast-section">
           <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />

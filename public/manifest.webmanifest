@@ -1,0 +1,24 @@
+{
+  "name": "Novendragos Civic Almanac",
+  "short_name": "Novendragos Almanac",
+  "description": "Calendar, moon phase, weather, festival, news, and session companion for Novendragos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a1f45",
+  "theme_color": "#0d1430",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/maskable-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "maskable"
+    }
+  ]
+}
