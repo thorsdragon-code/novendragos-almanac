@@ -2,7 +2,7 @@
 
 import { generateDailyNews, type NewsItem } from "@/lib/newsEngine";
 import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 
 export type NewsDensity = "brief" | "standard" | "full";
 
@@ -17,43 +17,78 @@ type Props = {
   triggeredEventIds: string[];
   density: NewsDensity;
   onDensityChange: (density: NewsDensity) => void;
-  onNewsGenerated?: (news: NewsItem[]) => void;
+  items?: NewsItem[];
 };
 
 const DENSITY_TARGET: Record<NewsDensity, number> = { brief: 3, standard: 5, full: 8 };
 
 export function NewsPanel(props: Props) {
-  const items = useMemo(() => generateDailyNews({
-    date: props.date,
-    region: props.region,
-    moons: props.moons,
-    weather: props.weather,
-    events: props.events,
-    eventImpacts: props.eventImpact,
-    gmEnabled: props.gmEnabled,
-    triggeredEventIds: props.triggeredEventIds,
-    itemTarget: DENSITY_TARGET[props.density]
-  }), [props]);
+  const {
+    date,
+    region,
+    moons,
+    weather,
+    events,
+    eventImpact,
+    gmEnabled,
+    triggeredEventIds,
+    density,
+    onDensityChange,
+    items: providedItems
+  } = props;
 
-  useEffect(() => {
-    props.onNewsGenerated?.(items);
-  }, [items, props]);
+  const eventsKey = events.map((event) => event.id).join("|");
+  const triggeredKey = triggeredEventIds.join("|");
+  const impactKey = `${eventImpact.phase}-${eventImpact.combinedAdvisory}`;
+
+  const items = useMemo(() => generateDailyNews({
+    date,
+    region,
+    moons,
+    weather,
+    events,
+    eventImpacts: eventImpact,
+    gmEnabled,
+    triggeredEventIds,
+    itemTarget: DENSITY_TARGET[density]
+  }), [
+    date.epoch,
+    date.year,
+    date.monthIndex,
+    date.day,
+    region.id,
+    weather.condition,
+    weather.tidalIntensity,
+    weather.stellarEffect,
+    moons,
+    events,
+    eventImpact.combinedAdvisory,
+    eventImpact.phase,
+    gmEnabled,
+    triggeredEventIds,
+    density,
+    eventsKey,
+    triggeredKey,
+    impactKey
+  ]);
+
+  const renderItems = providedItems ?? items;
 
   return (
     <section className="panel news-panel">
       <div className="news-header">
         <h2>Civic News Register</h2>
         <div className="news-density-controls">
-          {(["brief", "standard", "full"] as NewsDensity[]).map((density) => (
-            <button key={density} type="button" className={`secondary ${props.density === density ? "news-density-active" : ""}`} onClick={() => props.onDensityChange(density)}>
-              {density === "brief" ? "Brief: 3" : density === "standard" ? "Standard: 5" : "Full: 8"}
+          {(["brief", "standard", "full"] as NewsDensity[]).map((option) => (
+            <button key={option} type="button" className={`secondary ${density === option ? "news-density-active" : ""}`} onClick={() => onDensityChange(option)}>
+              {option === "brief" ? "Brief: 3" : option === "standard" ? "Standard: 5" : "Full: 8"}
             </button>
           ))}
         </div>
       </div>
 
       <div className="news-list">
-        {items.map((item) => (
+        {renderItems.map((item) => (
           <article key={item.id} className={`news-row ${item.visibility === "gm" ? "news-row-gm" : ""}`}>
             <div className="news-meta"><span className="news-category">{item.category}</span><span>{item.source}</span><span className={`news-severity severity-${item.severity}`}>{item.severity}</span></div>
             <h3>{item.headline}</h3>

@@ -20,7 +20,7 @@ import { getEventsForDate } from "@/lib/eventEngine";
 import { getEventImpactsForDate } from "@/lib/eventImpactEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
-import type { NewsItem } from "@/lib/newsEngine";
+import { generateDailyNews } from "@/lib/newsEngine";
 import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
@@ -35,7 +35,6 @@ export default function HomePage() {
   const [upcomingRangeKey, setUpcomingRangeKey] = useState<UpcomingRangeKey>(defaults.upcomingRangeKey ?? "30");
   const [triggeredEventIds, setTriggeredEventIds] = useState<string[]>([]);
   const [newsDensity, setNewsDensity] = useState<NewsDensity>(defaults.newsDensity ?? "standard");
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
   const [storageMessage, setStorageMessage] = useState("Using default campaign date.");
 
   useEffect(() => {
@@ -98,6 +97,22 @@ export default function HomePage() {
   const almanacEntry = useMemo(
     () => generateDailyAlmanacEntry({ date, region: selectedRegion, moons: almanacData.moons, weather, events: todaysEvents, gmEnabled }),
     [date, selectedRegion, weather, todaysEvents, gmEnabled]
+  );
+
+  const newsItems = useMemo(
+    () =>
+      generateDailyNews({
+        date,
+        region: selectedRegion,
+        moons: almanacData.moons,
+        weather,
+        events: todaysEvents,
+        eventImpacts: eventImpact,
+        gmEnabled,
+        triggeredEventIds,
+        itemTarget: newsDensity === "brief" ? 3 : newsDensity === "standard" ? 5 : 8
+      }),
+    [date, selectedRegion, weather, todaysEvents, eventImpact, gmEnabled, triggeredEventIds, newsDensity]
   );
 
   function toggleTriggered(eventId: string) {
@@ -163,7 +178,7 @@ export default function HomePage() {
         </section>
 
 
-        <NewsPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} eventImpact={eventImpact} gmEnabled={gmEnabled} triggeredEventIds={triggeredEventIds} density={newsDensity} onDensityChange={setNewsDensity} onNewsGenerated={setNewsItems} />
+        <NewsPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} eventImpact={eventImpact} gmEnabled={gmEnabled} triggeredEventIds={triggeredEventIds} density={newsDensity} onDensityChange={setNewsDensity} items={newsItems} />
 
         <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
 
