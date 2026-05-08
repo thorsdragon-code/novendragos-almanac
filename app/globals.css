@@ -148,17 +148,6 @@ select {
   gap: 1rem;
 }
 
-.primary-grid,
-.secondary-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.95rem;
-}
-
-.primary-grid {
-  margin-bottom: 0.95rem;
-}
-
 .forecast-section {
   display: grid;
   gap: 1rem;
@@ -704,3 +693,47 @@ input[type="number"] {
 
 .gm-event-name { margin: 0 0 0.25rem; color: #e6d9cb; font-weight: 650; }
 .gm-event-meta { margin: 0.2rem 0; color: #c5b8ab; font-size: 0.86rem; }
+
+.status-register-block {
+  padding: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.status-register-grid {
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1.3fr);
+  grid-template-areas:
+    "current moons"
+    "festival moons";
+}
+
+.status-register-grid .panel {
+  margin: 0;
+  height: 100%;
+}
+
+.current-date-area { grid-area: current; }
+.moons-area { grid-area: moons; }
+.festival-area { grid-area: festival; }
+
+.conditions-dispatch-grid {
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 920px) {
+  .status-register-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "current"
+      "moons"
+      "festival";
+  }
+
+  .conditions-dispatch-grid {
+    grid-template-columns: 1fr;
+  }
+}

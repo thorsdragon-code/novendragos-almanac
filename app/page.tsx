@@ -121,26 +121,33 @@ export default function HomePage() {
           <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
         </div>
 
-        <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} />
-
-        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} />
-        {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
-
-        <section className="primary-grid">
-          <DatePanel date={date} monthName={monthName} weekday={weekday} dayOfYear={doy} />
-          <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
+        <section className="status-register-block panel">
+          <div className="status-register-grid">
+            <div className="current-date-area">
+              <DatePanel date={date} monthName={monthName} weekday={weekday} dayOfYear={doy} />
+            </div>
+            <div className="moons-area">
+              <MoonPanel moons={almanacData.moons} epoch={date.epoch} />
+            </div>
+            <div className="festival-area">
+              <EventPanel events={todaysEvents} gmEnabled={gmEnabled} />
+            </div>
+          </div>
         </section>
 
-        <section className="secondary-grid">
-          <EventPanel events={todaysEvents} gmEnabled={gmEnabled} />
+        <section className="conditions-dispatch-grid">
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
+          <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} />
         </section>
 
         <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
 
+        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} />
+        {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
+
         <section className="forecast-section">
-          <MoonForecastPanel date={date} moons={almanacData.moons} />
           <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />
+          <MoonForecastPanel date={date} moons={almanacData.moons} />
         </section>
       </div>
     </main>

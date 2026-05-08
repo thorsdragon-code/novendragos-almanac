@@ -466,14 +466,24 @@
       "terrainInfluence": "eastern coastal lowland with western mountain moderation"
     },
     {
-      "id": "meridex",
-      "name": "Meridex",
-      "climateProfile": "lower-civic-infrastructure"
+      "id": "hallgrim",
+      "name": "Hallgrim",
+      "climateProfile": "upland-roadwind-stone"
     },
     {
-      "id": "shadowmere-depths",
-      "name": "Shadowmere Depths",
-      "climateProfile": "lower-shadowed-urban"
+      "id": "port-luminar",
+      "name": "Port Luminar",
+      "climateProfile": "coastal-harbor-mist"
+    },
+    {
+      "id": "dragosia",
+      "name": "Dragosia",
+      "climateProfile": "highland-road-client-realm"
+    },
+    {
+      "id": "couragian-grasslands",
+      "name": "Couragian Grasslands",
+      "climateProfile": "open-grassland-hardwind"
     }
   ],
   "weatherProfiles": [
@@ -946,6 +956,636 @@
         "Drain wardens report active seep channels.",
         "Lamp guild maintains reduced-visibility protocol."
       ]
+    },
+    {
+      "regionId": "hallgrim",
+      "regionName": "Hallgrim",
+      "seedOffset": 61,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Road-wind over stone terraces": 8
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Upland overcast": 7
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Dry ridge haze": 6
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Road-wind over stone terraces": 8
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Upland overcast": 7
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Dry ridge haze": 6
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Road-wind over stone terraces": 8
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Upland overcast": 7
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Dry ridge haze": 6
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Road-wind over stone terraces": 8
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Upland overcast": 7
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Dry ridge haze": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Road-wind over stone terraces",
+          "weight": 8,
+          "civicNote": "Stonewardens mark exposed stair routes for caravan teams."
+        },
+        {
+          "condition": "Upland overcast",
+          "weight": 7,
+          "civicNote": "Signal braziers maintain standard wayfinding cadence."
+        },
+        {
+          "condition": "Dry ridge haze",
+          "weight": 6,
+          "civicNote": "Couriers carry extra water allotments for hill roads."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Switchback gust fronts",
+          "weight": 5,
+          "civicNote": "Road marshals stagger wagon ascents at narrow passes."
+        },
+        {
+          "condition": "Cold pass drizzle",
+          "weight": 4,
+          "civicNote": "Gate clerks issue oilcloth covers for ledgers."
+        },
+        {
+          "condition": "Granite echo squall",
+          "weight": 3,
+          "civicNote": "Watch posts sound horn warnings along cliff paths."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Highland squall line",
+          "weight": 2,
+          "civicNote": "Bridge captains delay light carts during peak gusts."
+        },
+        {
+          "condition": "Frost-rime crosswind",
+          "weight": 2,
+          "civicNote": "Stone steps receive grit before dawn traffic."
+        }
+      ],
+      "windBands": [
+        "Light valley breeze",
+        "Road gusting",
+        "Hard ridge wind"
+      ],
+      "precipitationBands": [
+        "None",
+        "Brief upland drizzle",
+        "Cold rain bands"
+      ],
+      "visibilityBands": [
+        "Far clear",
+        "Ridge haze",
+        "Blown grit lanes"
+      ],
+      "infrastructureNotes": [
+        "Mile markers remain visible across primary roads.",
+        "Hill garrisons report routine wind checks."
+      ]
+    },
+    {
+      "regionId": "port-luminar",
+      "regionName": "Port Luminar",
+      "seedOffset": 67,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Sea mist lanes": 8
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Harbor overcast": 7
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Salt-bright breaks": 6
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Sea mist lanes": 8
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Harbor overcast": 7
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Salt-bright breaks": 6
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Sea mist lanes": 8
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Harbor overcast": 7
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Salt-bright breaks": 6
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Sea mist lanes": 8
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Harbor overcast": 7
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Salt-bright breaks": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Sea mist lanes",
+          "weight": 8,
+          "civicNote": "Harbor bells shift to low-tone cadence for inbound craft."
+        },
+        {
+          "condition": "Harbor overcast",
+          "weight": 7,
+          "civicNote": "Dock stewards maintain routine mooring rotations."
+        },
+        {
+          "condition": "Salt-bright breaks",
+          "weight": 6,
+          "civicNote": "Skyship crews report normal lift-window visibility."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Tidefront gusts",
+          "weight": 5,
+          "civicNote": "Pier marshals post crosswind flags along outer berths."
+        },
+        {
+          "condition": "Rain-slick quay",
+          "weight": 4,
+          "civicNote": "Cargo gangs reduce trolley speed near wet stone ramps."
+        },
+        {
+          "condition": "Skyship wake chop",
+          "weight": 3,
+          "civicNote": "Aerial berths stagger departures by lane."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Luminous fog bank",
+          "weight": 2,
+          "civicNote": "Beacon towers hold continuous lamp marks through midwatch."
+        },
+        {
+          "condition": "Stormglass surge",
+          "weight": 2,
+          "civicNote": "Harbor masters pause nonessential launches."
+        }
+      ],
+      "windBands": [
+        "Sea breeze",
+        "Harbor crosswind",
+        "Strong tidefront wind"
+      ],
+      "precipitationBands": [
+        "None",
+        "Mist drizzle",
+        "Coastal rain"
+      ],
+      "visibilityBands": [
+        "Far clear",
+        "Marine haze",
+        "Fog lanes"
+      ],
+      "infrastructureNotes": [
+        "Harbor chains remain on standard tension cycle.",
+        "Skyship beacons are inspected at first bell."
+      ]
+    },
+    {
+      "regionId": "dragosia",
+      "regionName": "Dragosia",
+      "seedOffset": 73,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Highland road overcast": 8
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Dry pass wind": 7
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Stone-step haze": 6
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Highland road overcast": 8
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Dry pass wind": 7
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Stone-step haze": 6
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Highland road overcast": 8
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Dry pass wind": 7
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Stone-step haze": 6
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Highland road overcast": 8
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Dry pass wind": 7
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Stone-step haze": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Highland road overcast",
+          "weight": 8,
+          "civicNote": "Roadward posts maintain routine patrol relays."
+        },
+        {
+          "condition": "Dry pass wind",
+          "weight": 7,
+          "civicNote": "Caravan masters tighten lashings before ascent."
+        },
+        {
+          "condition": "Stone-step haze",
+          "weight": 6,
+          "civicNote": "Survey clerks keep sight markers lit through dusk."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Ridge rain sweep",
+          "weight": 5,
+          "civicNote": "Waystations open covered queues for travelers."
+        },
+        {
+          "condition": "Cross-pass gusting",
+          "weight": 4,
+          "civicNote": "Escort teams shorten intervals on exposed spans."
+        },
+        {
+          "condition": "Cold hollow mist",
+          "weight": 3,
+          "civicNote": "Couriers switch to lantern signals in low basins."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Escarpment squall",
+          "weight": 2,
+          "civicNote": "Bridge watches halt light traffic until gust drop."
+        },
+        {
+          "condition": "Hard frost wind",
+          "weight": 2,
+          "civicNote": "Road crews spread grit on early routes."
+        }
+      ],
+      "windBands": [
+        "Calm highland air",
+        "Pass wind",
+        "Strong ridge wind"
+      ],
+      "precipitationBands": [
+        "None",
+        "Passing rain",
+        "Cold highland rain"
+      ],
+      "visibilityBands": [
+        "Far clear",
+        "Highland haze",
+        "Low pass visibility"
+      ],
+      "infrastructureNotes": [
+        "Waystones are inspected at routine intervals.",
+        "Relay towers report standard signal integrity."
+      ]
+    },
+    {
+      "regionId": "couragian-grasslands",
+      "regionName": "Couragian Grasslands",
+      "seedOffset": 79,
+      "monthlyTendencies": [
+        {
+          "monthIndex": 0,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Open grassland wind": 8
+          }
+        },
+        {
+          "monthIndex": 1,
+          "temperatureBand": "Cold-Cool",
+          "conditionBias": {
+            "Wide-sky overcast": 7
+          }
+        },
+        {
+          "monthIndex": 2,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Dry field haze": 6
+          }
+        },
+        {
+          "monthIndex": 3,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Open grassland wind": 8
+          }
+        },
+        {
+          "monthIndex": 4,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Wide-sky overcast": 7
+          }
+        },
+        {
+          "monthIndex": 5,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Dry field haze": 6
+          }
+        },
+        {
+          "monthIndex": 6,
+          "temperatureBand": "Warm",
+          "conditionBias": {
+            "Open grassland wind": 8
+          }
+        },
+        {
+          "monthIndex": 7,
+          "temperatureBand": "Mild-Warm",
+          "conditionBias": {
+            "Wide-sky overcast": 7
+          }
+        },
+        {
+          "monthIndex": 8,
+          "temperatureBand": "Mild",
+          "conditionBias": {
+            "Dry field haze": 6
+          }
+        },
+        {
+          "monthIndex": 9,
+          "temperatureBand": "Cool-Mild",
+          "conditionBias": {
+            "Open grassland wind": 8
+          }
+        },
+        {
+          "monthIndex": 10,
+          "temperatureBand": "Cool",
+          "conditionBias": {
+            "Wide-sky overcast": 7
+          }
+        },
+        {
+          "monthIndex": 11,
+          "temperatureBand": "Cold",
+          "conditionBias": {
+            "Dry field haze": 6
+          }
+        }
+      ],
+      "commonConditions": [
+        {
+          "condition": "Open grassland wind",
+          "weight": 8,
+          "civicNote": "Trail wardens post windbreak markers on exposed routes."
+        },
+        {
+          "condition": "Wide-sky overcast",
+          "weight": 7,
+          "civicNote": "Riders maintain standard messenger pace across plains."
+        },
+        {
+          "condition": "Dry field haze",
+          "weight": 6,
+          "civicNote": "Caravans carry additional water skins on long runs."
+        }
+      ],
+      "uncommonConditions": [
+        {
+          "condition": "Hard crosswind",
+          "weight": 5,
+          "civicNote": "Wagon trains tighten spacing at ridge turns."
+        },
+        {
+          "condition": "Driving plain rain",
+          "weight": 4,
+          "civicNote": "Track crews flag soft-ground detours."
+        },
+        {
+          "condition": "Dustline gusts",
+          "weight": 3,
+          "civicNote": "Scouts shift to goggles along exposed roads."
+        }
+      ],
+      "rareConditions": [
+        {
+          "condition": "Thunderstep front",
+          "weight": 2,
+          "civicNote": "Camp marshals anchor tents before second watch."
+        },
+        {
+          "condition": "Needle-cold gale",
+          "weight": 2,
+          "civicNote": "Night patrols shorten outer circuit loops."
+        }
+      ],
+      "windBands": [
+        "Light plain breeze",
+        "Steady crosswind",
+        "Hard plains wind"
+      ],
+      "precipitationBands": [
+        "None",
+        "Passing rain",
+        "Driving rain"
+      ],
+      "visibilityBands": [
+        "Far clear",
+        "Wind haze",
+        "Dust-limited lanes"
+      ],
+      "infrastructureNotes": [
+        "Milestone cairns remain visible on primary tracks.",
+        "Field posts report routine weather watch rotation."
+      ]
     }
-  ]
+  ],
+  "subregions": {
+    "platinus": [
+      "meridex",
+      "shadowmere-depths"
+    ]
+  }
 }
