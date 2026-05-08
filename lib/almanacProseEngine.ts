@@ -124,7 +124,6 @@ export function generateDailyAlmanacEntry({ date, region, moons, weather, events
   const paragraphTwoParts = [
     pick(seedBase + 41, regionPhrases[region.id] ?? regionPhrases.platinus),
     weather.tidalPhrase ? `Tidal influence: ${weather.tidalPhrase}` : "",
-    `Civic weather index ${weather.weatherCode}.`,
     pick(seedBase + 53, civicInfrastructureNotes),
     pick(seedBase + 67, brotherhoodWardenshipNotes),
     pick(seedBase + 79, marketWarnings)
