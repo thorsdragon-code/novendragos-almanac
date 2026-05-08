@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { generateSessionBrief, type SessionBriefMode } from "@/lib/sessionBriefEngine";
+import type { NewsItem } from "@/lib/newsEngine";
 import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
   mode: SessionBriefMode;
   onModeChange: (mode: SessionBriefMode) => void;
   eventImpact: EventImpactResult;
+  newsItems: NewsItem[];
+  newsDensity: "brief" | "standard" | "full";
 };
 
 export function SessionBriefPanel(props: Props) {

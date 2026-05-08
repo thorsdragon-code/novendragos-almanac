@@ -1,5 +1,6 @@
 import { getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
+import type { NewsItem } from "@/lib/newsEngine";
 import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
 
 export type SessionBriefMode = "compact" | "full";
@@ -19,6 +20,8 @@ export type GenerateSessionBriefInput = {
   gmEnabled: boolean;
   mode: SessionBriefMode;
   eventImpact?: EventImpactResult;
+  newsItems?: NewsItem[];
+  newsDensity?: "brief" | "standard" | "full";
 };
 
 export type SessionBriefResult = {
@@ -101,6 +104,10 @@ export function generateSessionBrief(input: GenerateSessionBriefInput): SessionB
     const eventNotes = input.events.map((event) => event.almanacNote).filter(Boolean).join(" ");
     if (eventNotes) displaySections.push({ label: "Event notes", text: eventNotes });
     if (input.gmEnabled && gmNoteLines.length > 0) displaySections.push({ label: "GM notes", text: gmNoteLines.join(" ") });
+    if (input.newsDensity === "full" && input.newsItems && input.newsItems.length > 0) {
+      const hooks = input.newsItems.filter((item) => input.gmEnabled || item.visibility !== "gm").slice(0, 3).map((item) => `• ${item.headline}`).join("\n");
+      if (hooks) displaySections.push({ label: "News Hooks", text: hooks });
+    }
   }
 
   return {
