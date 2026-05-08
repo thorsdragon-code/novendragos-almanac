@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlmanacEntryPanel } from "@/components/AlmanacEntryPanel";
 import { DatePanel } from "@/components/DatePanel";
 import { DateControls } from "@/components/DateControls";
 import { EventPanel } from "@/components/EventPanel";
+import { GmEventControls } from "@/components/GmEventControls";
 import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
 import { RegionPanel } from "@/components/RegionPanel";
@@ -13,25 +14,49 @@ import { UpcomingEventsPanel } from "@/components/UpcomingEventsPanel";
 import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type UpcomingRangeKey } from "@/lib/campaignState";
 import { getEventsForDate } from "@/lib/eventEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
+import type { SessionBriefMode } from "@/lib/sessionBriefEngine";
 import type { AlmanacDate } from "@/types/almanac";
 
 const initialDate: AlmanacDate = { ...almanacData.currentDate };
 
 export default function HomePage() {
-  const [date, setDate] = useState<AlmanacDate>(initialDate);
-  const [gmEnabled, setGmEnabled] = useState(false);
-  const [selectedRegionId, setSelectedRegionId] = useState(almanacData.regions[0]?.id ?? "");
+  const defaults = useMemo(() => defaultCampaignState(), []);
+  const [date, setDate] = useState<AlmanacDate>(defaults.date);
+  const [gmEnabled, setGmEnabled] = useState(defaults.gmEnabled);
+  const [selectedRegionId, setSelectedRegionId] = useState(defaults.selectedRegionId);
+  const [sessionBriefMode, setSessionBriefMode] = useState<SessionBriefMode>(defaults.sessionBriefMode ?? "compact");
+  const [upcomingRangeKey, setUpcomingRangeKey] = useState<UpcomingRangeKey>(defaults.upcomingRangeKey ?? "30");
+  const [triggeredEventIds, setTriggeredEventIds] = useState<string[]>([]);
+  const [storageMessage, setStorageMessage] = useState("Using default campaign date.");
+
+  useEffect(() => {
+    const saved = loadCampaignState();
+    if (!saved) return;
+    setDate(saved.date);
+    setGmEnabled(saved.gmEnabled);
+    setSelectedRegionId(saved.selectedRegionId);
+    setSessionBriefMode(saved.sessionBriefMode ?? "compact");
+    setUpcomingRangeKey(saved.upcomingRangeKey ?? "30");
+    setTriggeredEventIds(saved.triggeredEventIds);
+    setStorageMessage("Local state restored.");
+  }, []);
+
+  useEffect(() => {
+    saveCampaignState({ date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds });
+    setStorageMessage("Campaign state saved locally.");
+  }, [date, gmEnabled, selectedRegionId, sessionBriefMode, upcomingRangeKey, triggeredEventIds]);
 
   const monthName = getMonthName(date.monthIndex);
   const weekday = getWeekday(date.epoch);
   const doy = dayOfYear(date.monthIndex, date.day);
 
   const todaysEvents = useMemo(
-    () => getEventsForDate(date, gmEnabled),
-    [date, gmEnabled]
+    () => getEventsForDate(date, gmEnabled, triggeredEventIds),
+    [date, gmEnabled, triggeredEventIds]
   );
 
   const weather = useMemo(
@@ -44,18 +69,32 @@ export default function HomePage() {
     [selectedRegionId]
   );
 
+  const gmEvents = useMemo(
+    () => almanacData.events.filter((event) => event.gmEvent || event.visibility === "conditional"),
+    []
+  );
+
   const almanacEntry = useMemo(
-    () =>
-      generateDailyAlmanacEntry({
-        date,
-        region: selectedRegion,
-        moons: almanacData.moons,
-        weather,
-        events: todaysEvents,
-        gmEnabled
-      }),
+    () => generateDailyAlmanacEntry({ date, region: selectedRegion, moons: almanacData.moons, weather, events: todaysEvents, gmEnabled }),
     [date, selectedRegion, weather, todaysEvents, gmEnabled]
   );
+
+  function toggleTriggered(eventId: string) {
+    setTriggeredEventIds((prev) => (prev.includes(eventId) ? prev.filter((id) => id !== eventId) : [...prev, eventId]));
+  }
+
+  function resetLocalCampaignState() {
+    if (!window.confirm("Clear local campaign state and reset defaults?")) return;
+    clearCampaignState();
+    const resetState = defaultCampaignState();
+    setDate(resetState.date);
+    setSelectedRegionId(resetState.selectedRegionId);
+    setGmEnabled(false);
+    setSessionBriefMode("compact");
+    setUpcomingRangeKey("30");
+    setTriggeredEventIds([]);
+    setStorageMessage("Using default campaign date.");
+  }
 
   return (
     <main>
@@ -63,13 +102,14 @@ export default function HomePage() {
         <header className="header">
           <h1>Novendragos Civic Almanac</h1>
           <p className="subtitle">Municipal temporal instrument, district edition.</p>
+          <p className="storage-status">{storageMessage}</p>
         </header>
 
         <div className="top-stack">
           <div className="controls">
             <button onClick={() => setDate((prev) => advanceOneDay(prev))}>Advance One Day</button>
             <button className="secondary" onClick={() => setDate(initialDate)}>Reset Campaign Date</button>
-
+            <button className="secondary" onClick={resetLocalCampaignState}>Reset Local Campaign State</button>
             <label className="toggle">
               <input type="checkbox" checked={gmEnabled} onChange={(e) => setGmEnabled(e.target.checked)} />
               <span className="toggle-track" aria-hidden="true" />
@@ -77,30 +117,14 @@ export default function HomePage() {
             </label>
           </div>
 
-          <RegionPanel
-            regions={almanacData.regions}
-            selectedRegionId={selectedRegionId}
-            onChange={setSelectedRegionId}
-          />
-
+          <RegionPanel regions={almanacData.regions} selectedRegionId={selectedRegionId} onChange={setSelectedRegionId} />
           <DateControls date={date} months={almanacData.calendar.months} onSetDate={setDate} />
         </div>
 
-        <AlmanacEntryPanel
-          title={almanacEntry.title}
-          entry={almanacEntry.entry}
-          date={date}
-        />
+        <AlmanacEntryPanel title={almanacEntry.title} entry={almanacEntry.entry} date={date} />
 
-        <SessionBriefPanel
-          date={date}
-          region={selectedRegion}
-          moons={almanacData.moons}
-          weather={weather}
-          events={todaysEvents}
-          almanacEntry={almanacEntry}
-          gmEnabled={gmEnabled}
-        />
+        <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} />
+        {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
 
         <section className="primary-grid">
           <DatePanel date={date} monthName={monthName} weekday={weekday} dayOfYear={doy} />
@@ -112,17 +136,11 @@ export default function HomePage() {
           <WeatherPanel key={`${selectedRegionId}-${date.epoch}`} weather={weather} />
         </section>
 
-
-        <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} />
+        <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
 
         <section className="forecast-section">
           <MoonForecastPanel date={date} moons={almanacData.moons} />
-          <WeatherForecastPanel
-            date={date}
-            regionId={selectedRegionId}
-            weatherProfiles={almanacData.weatherProfiles}
-            moons={almanacData.moons}
-          />
+          <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />
         </section>
       </div>
     </main>

@@ -12,22 +12,23 @@ type Props = {
   events: AlmanacEvent[];
   almanacEntry: { title: string; entry: string };
   gmEnabled: boolean;
+  mode: SessionBriefMode;
+  onModeChange: (mode: SessionBriefMode) => void;
 };
 
 export function SessionBriefPanel(props: Props) {
-  const [mode, setMode] = useState<SessionBriefMode>("compact");
   const [copyMessage, setCopyMessage] = useState<string>("");
 
   const brief = useMemo(
     () =>
       generateSessionBrief({
         ...props,
-        mode
+        mode: props.mode
       }),
-    [props, mode]
+    [props]
   );
 
-  const briefText = mode === "compact" ? brief.compactText : brief.fullText;
+  const briefText = props.mode === "compact" ? brief.compactText : brief.fullText;
 
   async function handleCopy() {
     try {
@@ -44,9 +45,9 @@ export function SessionBriefPanel(props: Props) {
         <h2>{brief.title}</h2>
         <div className="session-brief-actions">
           <label className="toggle">
-            <input type="checkbox" checked={mode === "full"} onChange={(e) => setMode(e.target.checked ? "full" : "compact")} />
+            <input type="checkbox" checked={props.mode === "full"} onChange={(e) => props.onModeChange(e.target.checked ? "full" : "compact")} />
             <span className="toggle-track" aria-hidden="true" />
-            <span>{mode === "full" ? "Full" : "Compact"}</span>
+            <span>{props.mode === "full" ? "Full" : "Compact"}</span>
           </label>
           <button type="button" onClick={handleCopy}>Copy Session Brief</button>
         </div>

@@ -665,3 +665,42 @@ input[type="number"] {
   font-size: 0.84rem;
   color: #d4e6ff;
 }
+
+.storage-status {
+  margin-top: 0.45rem;
+  color: #aab6d5;
+  font-size: 0.82rem;
+}
+
+.gm-controls-panel {
+  border-color: #7d6652;
+  background: linear-gradient(180deg, #2b2320b5, #1c181ab8);
+}
+
+.gm-controls-subtitle {
+  margin-top: -0.2rem;
+  margin-bottom: 0.8rem;
+  color: #c0b3a8;
+}
+
+.gm-event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gm-event-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  border: 1px solid #6f5948;
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: #2a2120a3;
+}
+
+.gm-event-name { margin: 0 0 0.25rem; color: #e6d9cb; font-weight: 650; }
+.gm-event-meta { margin: 0.2rem 0; color: #c5b8ab; font-size: 0.86rem; }

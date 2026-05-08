@@ -67,9 +67,9 @@ function dateMatches(event: AlmanacEvent, monthIndex: number, day: number, year:
   }
 }
 
-function isVisible(event: AlmanacEvent, gmEnabled: boolean): boolean {
+function isVisible(event: AlmanacEvent, gmEnabled: boolean, triggeredEventIds: string[]): boolean {
   if (event.gmEvent && !gmEnabled) return false;
-  if (event.visibility === "conditional") return gmEnabled || Boolean(event.triggered);
+  if (event.visibility === "conditional") return gmEnabled || triggeredEventIds.includes(event.id) || Boolean(event.triggered);
   if (event.visibility === "private" || event.visibility === "rumor") return gmEnabled;
   return true;
 }
@@ -89,17 +89,17 @@ export function recurrenceLabelForEvent(event: AlmanacEvent): string | null {
   }
 }
 
-export function getEventsForDate(date: AlmanacDate, gmEnabled: boolean): AlmanacEvent[] {
-  return almanacData.events.filter((event) => dateMatches(event, date.monthIndex, date.day, date.year) && isVisible(event, gmEnabled));
+export function getEventsForDate(date: AlmanacDate, gmEnabled: boolean, triggeredEventIds: string[] = []): AlmanacEvent[] {
+  return almanacData.events.filter((event) => dateMatches(event, date.monthIndex, date.day, date.year) && isVisible(event, gmEnabled, triggeredEventIds));
 }
 
-export function getUpcomingEvents(startDate: AlmanacDate, numberOfDays: number, gmEnabled: boolean): UpcomingEventEntry[] {
+export function getUpcomingEvents(startDate: AlmanacDate, numberOfDays: number, gmEnabled: boolean, triggeredEventIds: string[] = []): UpcomingEventEntry[] {
   const results: UpcomingEventEntry[] = [];
 
   let currentDate: AlmanacDate = { ...startDate };
 
   for (let offset = 0; offset < numberOfDays; offset += 1) {
-    const dayEvents = getEventsForDate(currentDate, gmEnabled);
+    const dayEvents = getEventsForDate(currentDate, gmEnabled, triggeredEventIds);
 
     for (const event of dayEvents) {
       results.push({ date: currentDate, event });
@@ -111,17 +111,17 @@ export function getUpcomingEvents(startDate: AlmanacDate, numberOfDays: number, 
   return results;
 }
 
-export function getFixedEvents(monthIndex: number, day: number, year: number, gmEnabled: boolean): AlmanacEvent[] {
-  return almanacData.events.filter((event) => dateMatches(event, monthIndex, day, year) && isVisible(event, gmEnabled));
+export function getFixedEvents(monthIndex: number, day: number, year: number, gmEnabled: boolean, triggeredEventIds: string[] = []): AlmanacEvent[] {
+  return almanacData.events.filter((event) => dateMatches(event, monthIndex, day, year) && isVisible(event, gmEnabled, triggeredEventIds));
 }
 
-export function getUpcomingCanonEvents(limit = 12, date = almanacData.currentDate, gmEnabled = false): AlmanacEvent[] {
+export function getUpcomingCanonEvents(limit = 12, date = almanacData.currentDate, gmEnabled = false, triggeredEventIds: string[] = []): AlmanacEvent[] {
   const results: AlmanacEvent[] = [];
   const yearLength = almanacData.calendar.yearLengthDays;
   let currentDate: AlmanacDate = { ...date };
 
   for (let offset = 0; offset < yearLength && results.length < limit; offset += 1) {
-    const dayEvents = getFixedEvents(currentDate.monthIndex, currentDate.day, currentDate.year, gmEnabled);
+    const dayEvents = getFixedEvents(currentDate.monthIndex, currentDate.day, currentDate.year, gmEnabled, triggeredEventIds);
     for (const event of dayEvents) {
       if (!results.some((existing) => existing.id === event.id)) results.push(event);
       if (results.length >= limit) break;

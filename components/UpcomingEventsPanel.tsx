@@ -1,18 +1,18 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getUpcomingEvents, recurrenceLabelForEvent } from "@/lib/eventEngine";
 import type { AlmanacDate } from "@/types/almanac";
+import type { UpcomingRangeKey } from "@/lib/campaignState";
 
 type Props = {
   date: AlmanacDate;
   gmEnabled: boolean;
+  rangeKey: UpcomingRangeKey;
+  onRangeChange: (key: UpcomingRangeKey) => void;
+  triggeredEventIds: string[];
 };
 
-type RangeKey = "30" | "60" | "month";
-
-export function UpcomingEventsPanel({ date, gmEnabled }: Props) {
-  const [rangeKey, setRangeKey] = useState<RangeKey>("30");
-
+export function UpcomingEventsPanel({ date, gmEnabled, rangeKey, onRangeChange, triggeredEventIds }: Props) {
   const numberOfDays = useMemo(() => {
     if (rangeKey === "30") return 30;
     if (rangeKey === "60") return 60;
@@ -20,8 +20,8 @@ export function UpcomingEventsPanel({ date, gmEnabled }: Props) {
   }, [date.day, rangeKey]);
 
   const upcoming = useMemo(
-    () => getUpcomingEvents(date, numberOfDays, gmEnabled),
-    [date, numberOfDays, gmEnabled]
+    () => getUpcomingEvents(date, numberOfDays, gmEnabled, triggeredEventIds),
+    [date, numberOfDays, gmEnabled, triggeredEventIds]
   );
 
   return (
@@ -29,9 +29,9 @@ export function UpcomingEventsPanel({ date, gmEnabled }: Props) {
       <div className="upcoming-events-header">
         <h2>Upcoming Civic Calendar</h2>
         <div className="range-controls" role="group" aria-label="Upcoming event range">
-          <button className={rangeKey === "30" ? "is-active" : ""} onClick={() => setRangeKey("30")}>30 days</button>
-          <button className={rangeKey === "60" ? "is-active" : ""} onClick={() => setRangeKey("60")}>60 days</button>
-          <button className={rangeKey === "month" ? "is-active" : ""} onClick={() => setRangeKey("month")}>Current month</button>
+          <button className={rangeKey === "30" ? "is-active" : ""} onClick={() => onRangeChange("30")}>30 days</button>
+          <button className={rangeKey === "60" ? "is-active" : ""} onClick={() => onRangeChange("60")}>60 days</button>
+          <button className={rangeKey === "month" ? "is-active" : ""} onClick={() => onRangeChange("month")}>Current month</button>
         </div>
       </div>
 
