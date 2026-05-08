@@ -21,7 +21,7 @@ export function WeatherForecastPanel({ date, regionId, weatherProfiles, moons }:
 
   return (
     <section className="panel forecast-panel weather-forecast-panel">
-      <h2>7-Day Weather Outlook</h2>
+      <h2>7-Day Weather Forecast</h2>
       <div className="forecast-wrap">
         <table className="forecast-table weather-forecast-table">
           <thead>
