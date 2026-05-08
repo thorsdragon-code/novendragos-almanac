@@ -5,6 +5,7 @@ import { AlmanacEntryPanel } from "@/components/AlmanacEntryPanel";
 import { DatePanel } from "@/components/DatePanel";
 import { DateControls } from "@/components/DateControls";
 import { EventPanel } from "@/components/EventPanel";
+import { ExportPanel } from "@/components/ExportPanel";
 import { GmEventControls } from "@/components/GmEventControls";
 import { MoonPanel } from "@/components/MoonPanel";
 import { MoonForecastPanel } from "@/components/MoonForecastPanel";
@@ -16,7 +17,7 @@ import { WeatherPanel } from "@/components/WeatherPanel";
 import { WeatherForecastPanel } from "@/components/WeatherForecastPanel";
 import { advanceOneDay, almanacData, dayOfYear, getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { clearCampaignState, defaultCampaignState, loadCampaignState, saveCampaignState, type NewsDensity, type UpcomingRangeKey } from "@/lib/campaignState";
-import { getEventsForDate } from "@/lib/eventEngine";
+import { getEventsForDate, getUpcomingEvents } from "@/lib/eventEngine";
 import { getEventImpactsForDate } from "@/lib/eventImpactEngine";
 import { generateDailyAlmanacEntry } from "@/lib/almanacProseEngine";
 import { getWeatherForDate } from "@/lib/weatherEngine";
@@ -115,6 +116,17 @@ export default function HomePage() {
     [date, selectedRegion, weather, todaysEvents, eventImpact, gmEnabled, triggeredEventIds, newsDensity]
   );
 
+  const numberOfUpcomingDays = useMemo(() => {
+    if (upcomingRangeKey === "30") return 30;
+    if (upcomingRangeKey === "60") return 60;
+    return date.day <= 1 ? 1 : date.day;
+  }, [date.day, upcomingRangeKey]);
+
+  const upcomingEvents = useMemo(
+    () => getUpcomingEvents(date, numberOfUpcomingDays, gmEnabled, triggeredEventIds),
+    [date, numberOfUpcomingDays, gmEnabled, triggeredEventIds]
+  );
+
   function toggleTriggered(eventId: string) {
     setTriggeredEventIds((prev) => (prev.includes(eventId) ? prev.filter((id) => id !== eventId) : [...prev, eventId]));
   }
@@ -190,10 +202,11 @@ export default function HomePage() {
 
         <NewsPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} eventImpact={eventImpact} gmEnabled={gmEnabled} triggeredEventIds={triggeredEventIds} density={newsDensity} onDensityChange={setNewsDensity} items={newsItems} />
 
-        <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} />
+        <UpcomingEventsPanel date={date} gmEnabled={gmEnabled} rangeKey={upcomingRangeKey} onRangeChange={setUpcomingRangeKey} triggeredEventIds={triggeredEventIds} upcomingEvents={upcomingEvents} />
 
         <SessionBriefPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} gmEnabled={gmEnabled} mode={sessionBriefMode} onModeChange={setSessionBriefMode} eventImpact={eventImpact} newsItems={newsItems} newsDensity={newsDensity} />
         {gmEnabled ? <GmEventControls events={gmEvents} triggeredEventIds={triggeredEventIds} onToggleTriggered={toggleTriggered} /> : null}
+        <ExportPanel date={date} region={selectedRegion} moons={almanacData.moons} weather={weather} events={todaysEvents} almanacEntry={almanacEntry} sessionBriefMode={sessionBriefMode} newsItems={newsItems} upcomingEvents={upcomingEvents} gmEnabled={gmEnabled} />
 
         <section className="forecast-section">
           <WeatherForecastPanel date={date} regionId={selectedRegionId} weatherProfiles={almanacData.weatherProfiles} moons={almanacData.moons} />
