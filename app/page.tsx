@@ -137,9 +137,19 @@ export default function HomePage() {
     <main>
       <div className="app-shell">
         <header className="header">
-          <h1>Novendragos Civic Almanac</h1>
-          <p className="subtitle">Municipal temporal instrument, district edition.</p>
-          <p className="storage-status">{storageMessage}</p>
+          <div className="header-emblem" aria-hidden="true">
+            <div className="seal-ring">
+              <span className="star-mark">✶</span>
+              <span className="moon-mark moon-mark-vaeros">◐</span>
+              <span className="moon-mark moon-mark-kirmia">◑</span>
+              <span className="moon-mark moon-mark-talas">◒</span>
+            </div>
+          </div>
+          <div>
+            <h1>Novendragos Civic Almanac</h1>
+            <p className="subtitle">Municipal temporal instrument, district edition.</p>
+            <p className="storage-status">{storageMessage}</p>
+          </div>
         </header>
 
         <div className="top-stack">
