@@ -59,11 +59,11 @@ export function MoonForecastPanel({ date, moons }: Props) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.epoch} className={row.rowClass}>
-                <td>{row.offset}</td>
-                <td>{row.dateLabel}</td>
-                <td>{row.weekday}</td>
+                <td data-label="+Day">{row.offset}</td>
+                <td data-label="Date">{row.dateLabel}</td>
+                <td data-label="Weekday">{row.weekday}</td>
                 {row.moonPhases.map((moon) => (
-                  <td key={moon.name}>
+                  <td key={moon.name} data-label={moon.name}>
                     <strong>{moon.phaseName}</strong>
                     <div>{moon.illuminationPercent}% illum.</div>
                   </td>

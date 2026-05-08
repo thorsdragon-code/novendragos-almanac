@@ -32,9 +32,13 @@ export function WeatherForecastPanel({ date, regionId, weatherProfiles, moons }:
           <tbody>
             {rows.map((row) => (
               <tr key={row.epoch}>
-                <td>{row.offset}</td><td>{row.dateLabel}</td><td>{row.weather.regionName}</td><td>{row.weather.condition}</td>
-                <td>{row.weather.temperatureBand}</td><td>{row.weather.precipitation}</td>
-                <td>{row.weather.tidalIntensity === "exceptional" ? "Exceptional Tide Influence" : row.weather.tidalIntensity === "strong" ? "Strong Tide Influence" : row.weather.tidalIntensity === "moderate" ? "Moderate Tide Influence" : "Low Tide Influence"}</td>
+                <td data-label="+Day">{row.offset}</td>
+                <td data-label="Date">{row.dateLabel}</td>
+                <td data-label="Region" className="weather-region-column">{row.weather.regionName}</td>
+                <td data-label="Condition">{row.weather.condition}</td>
+                <td data-label="Temp">{row.weather.temperatureBand}</td>
+                <td data-label="Precip">{row.weather.precipitation}</td>
+                <td data-label="Tide">{row.weather.tidalIntensity === "exceptional" ? "Exceptional Tide Influence" : row.weather.tidalIntensity === "strong" ? "Strong Tide Influence" : row.weather.tidalIntensity === "moderate" ? "Moderate Tide Influence" : "Low Tide Influence"}</td>
               </tr>
             ))}
           </tbody>
