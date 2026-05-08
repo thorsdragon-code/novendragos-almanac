@@ -1,4 +1,5 @@
 import { getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { formatTime, getTimeOfDayLabel } from "@/lib/timeEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
 import type { NewsItem } from "@/lib/newsEngine";
 import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
@@ -45,7 +46,7 @@ export function generateSessionBrief(input: GenerateSessionBriefInput): SessionB
     .map((moon) => `${moon.name}: ${moon.phaseName} (${moon.illuminationPercent}%)`)
     .join("; ");
 
-  const dateLine = `${weekday}, ${monthName} ${input.date.day}, ${input.date.year}`;
+  const dateLine = `${weekday}, ${monthName} ${input.date.day}, ${input.date.year} at ${formatTime(input.date)} (${getTimeOfDayLabel(input.date)})`;
   const regionLine = `${input.region.name} — municipal district record`;
   const skyLine = `Blue-white star conditions continue overhead. Moon states: ${moonStates}.`;
   const weatherLine = `${input.weather.condition}; wind ${input.weather.wind.toLowerCase()}; visibility ${input.weather.visibility.toLowerCase()}; tidal intensity ${input.weather.tidalIntensity ?? "low"}; stellar effect ${input.weather.stellarEffect ?? "Standard atmospheric spectrum"}.`;

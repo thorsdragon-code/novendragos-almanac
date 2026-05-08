@@ -137,6 +137,22 @@ export type WeatherResult = {
   stellarEffect?: string;
 };
 
+
+export type PlatinusRouteClass = {
+  route: string;
+  baseline: string;
+  note?: string;
+};
+
+export type PlatinusTransit = {
+  districts: string[];
+  transitNodes: string[];
+  travelModes: string[];
+  routeClasses: PlatinusRouteClass[];
+  delayModifiers: string[];
+  accessModifiers: string[];
+};
+
 export type AlmanacData = {
   calendar: {
     yearLengthDays: number;
@@ -149,4 +165,5 @@ export type AlmanacData = {
   events: AlmanacEvent[];
   regions: Region[];
   weatherProfiles: WeatherProfile[];
+  platinusTransit?: PlatinusTransit;
 };

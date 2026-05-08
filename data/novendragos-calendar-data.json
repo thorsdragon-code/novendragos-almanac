@@ -1582,6 +1582,73 @@
       ]
     }
   ],
+  "platinusTransit": {
+    "districts": [
+      "Aurumalia",
+      "Meridex",
+      "Shadowmere Depths",
+      "Shadowmere-Adjacent Districts",
+      "Vaerocasian Bazaar",
+      "Sanctum Divinum",
+      "Windemere Wharfs",
+      "The Collegium Quarter",
+      "House Vaeron Archive Zone",
+      "Shuttered Glassworks"
+    ],
+    "transitNodes": [
+      "Lower Gatehouse",
+      "Lower-City Access Corridors",
+      "Civic Lift Towers",
+      "Skybridge Junctions",
+      "Canal Gate Crossings",
+      "Wardenship Checkpoints"
+    ],
+    "travelModes": [
+      "walking",
+      "crowded walking",
+      "official escort",
+      "civic lift route",
+      "skybridge route",
+      "canal-side service route",
+      "restricted Wardenship route",
+      "Shadowmere route"
+    ],
+    "routeClasses": [
+      { "route": "Same district", "baseline": "5–15 minutes" },
+      { "route": "Same district under crowd/security pressure", "baseline": "15–30 minutes" },
+      { "route": "Neighboring districts", "baseline": "20–35 minutes" },
+      { "route": "Across upper Platinus", "baseline": "45–75 minutes" },
+      { "route": "Aurumalia to Vaerocasian Bazaar", "baseline": "30–50 minutes" },
+      { "route": "Vaerocasian Bazaar to Sanctum Divinum", "baseline": "35–55 minutes" },
+      { "route": "Windemere Wharfs to Vaerocasian Bazaar", "baseline": "25–45 minutes" },
+      { "route": "Aurumalia to Meridex", "baseline": "60–90 minutes" },
+      { "route": "Upper city to Meridex", "baseline": "45–90 minutes" },
+      { "route": "Meridex to Shadowmere-linked corridors", "baseline": "30–60 minutes", "note": "access dependent" },
+      { "route": "Lower Gatehouse to Shadowmere Depths", "baseline": "20–40 minutes after clearance; 45–90 minutes if delayed, rerouted, or blocked", "note": "conditional route" },
+      { "route": "House Vaeron Archive Zone to Aurumalia", "baseline": "20–40 minutes" },
+      { "route": "House Vaeron Archive Zone to Vaerocasian Bazaar", "baseline": "35–60 minutes" },
+      { "route": "Shuttered Glassworks to Meridex", "baseline": "25–50 minutes" },
+      { "route": "Shuttered Glassworks to Vaerocasian Bazaar", "baseline": "35–65 minutes" },
+      { "route": "Sanctum Divinum to Aurumalia", "baseline": "25–45 minutes" },
+      { "route": "The Collegium Quarter to Sanctum Divinum", "baseline": "25–45 minutes" },
+      { "route": "The Collegium Quarter to Meridex", "baseline": "50–85 minutes" }
+    ],
+    "delayModifiers": [
+      "Festival crowding: +10–30 minutes",
+      "Heavy rain/fog/slick stone: +10–25 minutes",
+      "Strong tide / sluice pressure: +10–30 minutes in lower districts",
+      "Skyship traffic restriction: +15–45 minutes near towers/lifts",
+      "Market congestion: +10–25 minutes",
+      "Procession or temple court day: +10–30 minutes"
+    ],
+    "accessModifiers": [
+      "Brotherhood checkpoint: +5–20 minutes, redirect, or inspection",
+      "Wardenship gate: delay, deny access, or require clearance",
+      "Restricted infrastructure threshold: requires writ, escort, or official standing",
+      "Shadowmere route: unreliable; may be faster but unsafe",
+      "Official escort: may reduce delay or bypass some checks"
+    ]
+  },
   "subregions": {
     "platinus": [
       "meridex",

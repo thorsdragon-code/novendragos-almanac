@@ -1,4 +1,5 @@
 import { getMonthName } from "@/lib/calendarEngine";
+import { getTimeOfDayLabel } from "@/lib/timeEngine";
 import { getMoonPhasesForDate, type MoonPhase } from "@/lib/moonEngine";
 import type { AlmanacDate, AlmanacEvent, Moon, Region, WeatherResult } from "@/types/almanac";
 
@@ -115,10 +116,13 @@ export function generateDailyAlmanacEntry({ date, region, moons, weather, events
 
   const moonRef = moonPhases[normalizeSeed(seedBase + 37) % Math.max(moonPhases.length, 1)] ?? { name: "Vaeros", phaseName: "visible", normalized: 0, illuminationPercent: 0, phaseFamily: "waxing", isWaxing: true, position: 0 };
 
+  const timeOfDay = getTimeOfDayLabel(date).toLowerCase();
+
   const paragraphOne = [
     pick(seedBase + 11, stellarPhrases),
     formatMoonPhrase(pick(seedBase + 23, moonVisibilityPhrases), moonRef),
-    `${region.name} holds ${weather.condition.toLowerCase()} with ${weather.wind.toLowerCase()}.`
+    `${region.name} holds ${weather.condition.toLowerCase()} with ${weather.wind.toLowerCase()}.`,
+    `Current civic watch: ${timeOfDay}.`
   ].join(" ");
 
   const paragraphTwoParts = [

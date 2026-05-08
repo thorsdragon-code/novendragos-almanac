@@ -1,4 +1,5 @@
 import { getMonthName, getWeekday } from "@/lib/calendarEngine";
+import { formatTime, getTimeOfDayLabel } from "@/lib/timeEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
 import { generateSessionBrief, type SessionBriefMode } from "@/lib/sessionBriefEngine";
 import type { NewsItem } from "@/lib/newsEngine";
@@ -29,8 +30,8 @@ const visibleNews = (items: NewsItem[], mode: ExportMode, gmEnabled: boolean) =>
     return true;
   });
 
-export function formatCivicDispatchMarkdown(input: Pick<ExportInput, "almanacEntry">): string {
-  return input.almanacEntry.entry.trim();
+export function formatCivicDispatchMarkdown(input: Pick<ExportInput, "almanacEntry" | "date">): string {
+  return `Time: ${formatTime(input.date)} (${getTimeOfDayLabel(input.date)})\n\n${input.almanacEntry.entry.trim()}`;
 }
 
 export function formatSessionBriefMarkdown(input: ExportInput): string {
@@ -81,7 +82,7 @@ export function formatFullDayRecordMarkdown(input: ExportInput): string {
     formatCivicDispatchMarkdown(input),
     "",
     "## Current Date",
-    `${weekday}, ${monthName} ${input.date.day}, ${input.date.year}`,
+    `${weekday}, ${monthName} ${input.date.day}, ${input.date.year} at ${formatTime(input.date)} (${getTimeOfDayLabel(input.date)})`,
     "",
     "## Moons",
     ...moons.map((moon) => {
