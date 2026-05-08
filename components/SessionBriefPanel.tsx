@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { generateSessionBrief, type SessionBriefMode } from "@/lib/sessionBriefEngine";
-import type { AlmanacDate, AlmanacEvent, Moon, Region, WeatherResult } from "@/types/almanac";
+import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
 
 type Props = {
   date: AlmanacDate;
@@ -14,6 +14,7 @@ type Props = {
   gmEnabled: boolean;
   mode: SessionBriefMode;
   onModeChange: (mode: SessionBriefMode) => void;
+  eventImpact: EventImpactResult;
 };
 
 export function SessionBriefPanel(props: Props) {
@@ -61,6 +62,13 @@ export function SessionBriefPanel(props: Props) {
           </div>
         ))}
       </div>
+      {props.eventImpact.phase !== "none" ? (
+        <div className="session-impact-block">
+          <p className="session-brief-label">Event Impacts</p>
+          <p className="impact-advisory">{props.eventImpact.combinedAdvisory}</p>
+          <div className="event-effects">{props.eventImpact.tags.map((tag) => <span key={tag} className="event-effect-tag">{tag}</span>)}</div>
+        </div>
+      ) : null}
 
       <pre className="session-brief-export">{briefText}</pre>
       {copyMessage ? <p className="session-brief-copy-message">{copyMessage}</p> : null}

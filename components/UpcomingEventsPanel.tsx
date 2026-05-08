@@ -61,8 +61,9 @@ export function UpcomingEventsPanel({ date, gmEnabled, rangeKey, onRangeChange, 
                 </div>
                 {recurrenceLabel ? <p className="event-secondary">{recurrenceLabel}</p> : null}
                 <div className="event-effects">
-                  {event.tableEffects.map((effect) => <span key={`${event.id}-${eventDate.epoch}-${effect}`} className="event-effect-tag">{effect}</span>)}
+                  {event.tableEffects.slice(0,4).map((effect) => <span key={`${event.id}-${eventDate.epoch}-${effect}`} className="event-effect-tag">{effect}</span>)}
                 </div>
+                <p className="event-secondary">Effects: {event.tableEffects.join(", ")}</p>
                 <details className="upcoming-note">
                   <summary>Almanac note</summary>
                   <p className="event-note">{event.almanacNote}</p>

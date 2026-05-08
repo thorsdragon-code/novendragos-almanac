@@ -1,6 +1,6 @@
 import { getMonthName, getWeekday } from "@/lib/calendarEngine";
 import { getMoonPhasesForDate } from "@/lib/moonEngine";
-import type { AlmanacDate, AlmanacEvent, Moon, Region, WeatherResult } from "@/types/almanac";
+import type { AlmanacDate, AlmanacEvent, EventImpactResult, Moon, Region, WeatherResult } from "@/types/almanac";
 
 export type SessionBriefMode = "compact" | "full";
 
@@ -18,6 +18,7 @@ export type GenerateSessionBriefInput = {
   almanacEntry: { title: string; entry: string };
   gmEnabled: boolean;
   mode: SessionBriefMode;
+  eventImpact?: EventImpactResult;
 };
 
 export type SessionBriefResult = {
@@ -58,7 +59,7 @@ export function generateSessionBrief(input: GenerateSessionBriefInput): SessionB
           .filter((note): note is string => Boolean(note))
       : [];
 
-  const advisory = advisoryLine(input);
+  const advisory = input.eventImpact && input.eventImpact.phase !== "none" ? input.eventImpact.combinedAdvisory : advisoryLine(input);
 
   const compactLines = [
     `Date: ${dateLine}`,
